@@ -4,7 +4,7 @@ AI conceptual/prose contribution: 89%; human refactoring: 11%; review completed.
 
 # JWT verification and row authorization clips
 
-`verification.py` is an exact source snapshot of `../secure-codebase/app/auth.py`, not a separate authentication implementation. Tests exercise the application module; `scripts/fingerprint.py` checks the clip remains identical.
+`verification.py` contains the same Python code as `../secure-codebase/app/auth.py`, not a separate authentication implementation. Tests exercise the application module; `scripts/fingerprint.py` compares parsed Python syntax so attribution/review comments may differ without hiding a code change. Both files are independently hashed.
 
 The `Verifier` constructor imports public RSA/EC keys from the configured JWKS and binds allowed algorithm to key ID. `verify` rejects untrusted key headers, verifies the asymmetric signature using PyJWT, requires issuer/audience/expiry/subject and creates a `Principal` only after verification. FastAPI's `principal` dependency returns 401 for missing/invalid credentials. Tokens are not decoded without verification for authorization decisions.
 

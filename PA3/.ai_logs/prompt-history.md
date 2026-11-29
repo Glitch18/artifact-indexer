@@ -38,3 +38,11 @@ Output/evaluation: retrieved annotated tag `pa2` (object `62f24bae8462e1ad7e59cf
 # Provenance limitations
 
 This run inherits the earlier PA2/reflection conversation and security findings. It is not a context-isolated experiment or an independent evaluation of prompting methodologies. The fixture signer is agent-authored test infrastructure, not the professor's downloaded tool and not an implemented identity provider. The professor's issuer code/tests were not available locally; only its retained README was inspected. Human learning, review time and authorship cannot be inferred from passing tests. Attach an actual task-scoped native export/share link if available and record subsequent substantive user prompts and human modifications truthfully.
+
+# Follow-up — CI repair, 2026-11-29 IST
+
+User: "I pushed everything upstream but the CI run failed with the following message:" (attached compiler output retained as `../evidence/ci-peer-build-failure.txt`). Clarification: "The task that failed is \"Build paired peer remediation\"".
+
+Investigation: Git commit `78c42f6` omitted the peer's `Data/` directory because PA3's broad `data/` ignore rule matched it under the local Git configuration. Local Docker builds had included those ignored files. Narrowed ignore rules to anchored runtime storage, added a source-omission guard to fingerprinting, and rebuilt from an export selected by `git ls-files --cached --others --exclude-standard`, excluding ignored local files. This follow-up changes packaging/verification, not application behavior. No commit or push was performed by the agent.
+
+The refreshed evidence check also found differing attribution/review comments between the JWT clip and application source. Their parsed Python code is identical. Preserved both user-edited attribution statements and changed the clip check to compare Python syntax trees, retaining independent full-file hashes. The clean Git-visible peer build passed; existing functional/security evidence was checked without claiming that those suites were rerun for this packaging-only change.

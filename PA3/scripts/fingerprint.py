@@ -1,12 +1,13 @@
 # AI Contribution Weight: 100% AI Generated / 0% Human Refactored; review pending.
 import hashlib
+import ast
 import json
 from pathlib import Path
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
 repo = root.parent
-if (root / "jwt-auth-module/verification.py").read_bytes() != (root / "secure-codebase/app/auth.py").read_bytes():
+if ast.dump(ast.parse((root / "jwt-auth-module/verification.py").read_text())) != ast.dump(ast.parse((root / "secure-codebase/app/auth.py").read_text())):
     raise SystemExit("JWT clip differs from the tested application source")
 excluded = {".venv", ".secrets", "obj", "bin", "__pycache__", ".pytest_cache", ".git", "data"}
 def digest(path):
@@ -18,6 +19,13 @@ for folder in (root / "secure-codebase", root / "peer-remediation", root / "scri
     files += [p for p in folder.rglob("*") if p.is_file() and not (set(p.relative_to(root).parts) & excluded) and p.name != "changes.patch"]
 manifest = {str(p.relative_to(root)): digest(p) for p in sorted(files)}
 manifest["../.github/workflows/pa3.yml"] = digest(repo / ".github/workflows/pa3.yml")
+source_names = [str((root / name).relative_to(repo)) if not name.startswith("../") else name[3:] for name in manifest]
+ignored = subprocess.run(["git", "check-ignore", "--stdin"], cwd=repo,
+                         input="\n".join(source_names) + "\n", capture_output=True, text=True)
+if ignored.returncode not in (0, 1):
+    raise SystemExit(ignored.stderr)
+if ignored.stdout.strip():
+    raise SystemExit("Source files would be omitted from a commit:\n" + ignored.stdout)
 (root / "evidence/source-sha256.json").write_text(json.dumps(manifest, indent=2) + "\n")
 baseline_names = subprocess.check_output(["git", "ls-files", "PA2"], cwd=repo, text=True).splitlines()
 baseline = {name: digest(repo / name) for name in baseline_names if (repo / name).is_file()}

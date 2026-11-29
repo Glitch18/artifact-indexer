@@ -2,7 +2,9 @@
 *.db
 *.db-shm
 *.db-wal
-data/
+# Anchor runtime storage paths so Git on macOS does not ignore C# source Data/.
+/data/
+/secure-codebase/data/
 keys/
 negative-tokens.json
 *.pem
