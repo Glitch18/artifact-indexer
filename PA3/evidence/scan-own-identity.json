@@ -1,0 +1,5 @@
+{
+  "image": "cs763-artifact-indexer:pa3",
+  "docker_index_id": "sha256:1996c53fa0c6dc788869b1a9cbc52867aa95302afc2c73d211ca41de52fe6c05",
+  "archive_config_id": "sha256:c88a4dcc42661369c0c2c1f0fd5c1647a494778a031d3939935960371860bbd3"
+}

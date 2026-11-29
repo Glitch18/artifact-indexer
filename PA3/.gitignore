@@ -1,0 +1,9 @@
+.secrets/
+*.db
+*.db-shm
+*.db-wal
+data/
+keys/
+negative-tokens.json
+*.pem
+*.key

@@ -1,0 +1,11 @@
+Unable to find image 'mcr.microsoft.com/dotnet/sdk:10.0' locally
+10.0: Pulling from dotnet/sdk
+35e7ba779e77: Pulling fs layer
+b37974f48481: Pulling fs layer
+38bfe806d3a7: Pulling fs layer
+0cc290c19490: Pulling fs layer
+a614d3ac2dd4: Pulling fs layer
+Digest: sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
+Status: Downloaded newer image for mcr.microsoft.com/dotnet/sdk:10.0
+  Determining projects to restore...
+  Restored /work/secure-codebase/src/ResourceHub.Api/ResourceHub.Api.csproj (in 8.59 sec).

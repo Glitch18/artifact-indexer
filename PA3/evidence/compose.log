@@ -1,0 +1,315 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-11-28 20:24:42.636 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+db-1  | 2026-11-28 20:24:42.636 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-11-28 20:24:42.636 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-11-28 20:24:42.637 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-11-28 20:24:42.640 UTC [32] LOG:  database system was shut down at 2026-11-28 20:24:42 UTC
+db-1  | 2026-11-28 20:24:42.642 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-11-28 20:29:42.742 UTC [30] LOG:  checkpoint starting: time
+db-1  | 2026-11-28 20:29:43.959 UTC [30] LOG:  checkpoint complete: wrote 12 buffers (0.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.210 s, sync=0.003 s, total=1.217 s; sync files=13, longest=0.002 s, average=0.001 s; distance=129 kB, estimate=129 kB; lsn=0/1C86310, redo lsn=0/1C862B8
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:59718 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:04.541056+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 5}
+api-1  | INFO:     127.0.0.1:41084 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:07.697990+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:41096 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:10.851025+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:41100 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:13.982698+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:53904 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:17.130523+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:53908 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:20.282406+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:53924 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:23.433544+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:55194 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:26.583336+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:55202 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:29.734641+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:55208 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:32.861622+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:55220 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:36.011723+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:46492 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:39.156938+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:46506 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:42.308390+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:46510 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:45.439445+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46974 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:48.603844+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46988 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:51.758893+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46996 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:54.917378+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:54998 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:26:58.081956+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:55012 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:01.241609+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:55020 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:04.401085+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:34810 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:07.551761+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:34812 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:10.705672+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:34826 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:13.859025+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:44526 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:17.009593+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:44532 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:20.163329+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:44542 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:23.315201+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:44556 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:26.472566+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:49556 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:29.625686+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:49560 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:32.779198+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:49564 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:35.931506+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:54850 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:39.089148+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:54864 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:42.229785+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:54868 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:45.389257+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:37584 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:48.545661+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:37590 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:51.695880+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:37596 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:54.852024+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:32830 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:27:58.001217+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:32836 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:01.154394+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:32842 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:04.291812+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:40228 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:07.449260+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:40234 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:10.602497+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:40250 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:13.752367+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:42056 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:16.904275+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:42062 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:20.056492+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:42070 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:23.212265+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:42072 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:26.366562+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:51580 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:29.520882+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:51584 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:32.670566+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:51586 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:35.821735+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:65382 - "GET /api/v1/projects HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:38.501078+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 200, "elapsed_ms": 10}
+api-1  | INFO:     172.20.0.1:65394 - "GET /api/v1/projects HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:38.515584+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 200, "elapsed_ms": 3}
+api-1  | INFO:     172.20.0.1:65402 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.835474+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65406 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.840443+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:65410 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.865640+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65412 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.890741+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65424 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.917297+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65432 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.942754+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:52260 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:38.947238+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:65446 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.969858+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65454 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:38.994831+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:65470 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:39.021485+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65484 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:39.029895+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:65496 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:39.034436+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:65498 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:39.059091+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65512 - "GET /api/v1/projects HTTP/1.1" 401 Unauthorized
+api-1  | {"time": "2026-11-28T20:28:39.083675+00:00", "actor": null, "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 401, "elapsed_ms": 1}
+api-1  | INFO:     172.20.0.1:65526 - "GET /api/v1/projects HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:39.350463+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects", "objects": {}, "status": 200, "elapsed_ms": 3}
+api-1  | INFO:     172.20.0.1:65530 - "POST /api/v1/projects HTTP/1.1" 201 Created
+api-1  | {"time": "2026-11-28T20:28:39.410917+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects", "objects": {}, "status": 201, "elapsed_ms": 6}
+api-1  | INFO:     172.20.0.1:65530 - "GET /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa HTTP/1.1" 404 Not Found
+api-1  | {"time": "2026-11-28T20:28:39.433809+00:00", "actor": "bob", "method": "GET", "route": "/api/v1/projects/{project_id}", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa"}, "status": 404, "elapsed_ms": 3}
+api-1  | INFO:     172.20.0.1:55000 - "PUT /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:39.440741+00:00", "actor": "alice", "method": "PUT", "route": "/api/v1/projects/{project_id}", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa"}, "status": 200, "elapsed_ms": 5}
+api-1  | INFO:     172.20.0.1:65530 - "PUT /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa HTTP/1.1" 412 Precondition Failed
+api-1  | {"time": "2026-11-28T20:28:39.443625+00:00", "actor": "alice", "method": "PUT", "route": "/api/v1/projects/{project_id}", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa"}, "status": 412, "elapsed_ms": 9}
+api-1  | INFO:     172.20.0.1:65530 - "POST /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/ HTTP/1.1" 201 Created
+api-1  | {"time": "2026-11-28T20:28:39.450691+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects/{project_id}/artifacts/{artifact_type}/", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa", "artifact_type": "manuscripts"}, "status": 201, "elapsed_ms": 6}
+api-1  | INFO:     172.20.0.1:65530 - "POST /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/7b224f6b-a543-4172-bfc5-7a373e4f62e8/file HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:39.495224+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa", "artifact_id": "7b224f6b-a543-4172-bfc5-7a373e4f62e8"}, "status": 200, "elapsed_ms": 38}
+api-1  | INFO:     172.20.0.1:65530 - "GET /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/7b224f6b-a543-4172-bfc5-7a373e4f62e8/file HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:39.503328+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa", "artifact_id": "7b224f6b-a543-4172-bfc5-7a373e4f62e8"}, "status": 200, "elapsed_ms": 6}
+api-1  | INFO:     172.20.0.1:65530 - "GET /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/7b224f6b-a543-4172-bfc5-7a373e4f62e8/file HTTP/1.1" 404 Not Found
+api-1  | {"time": "2026-11-28T20:28:39.542887+00:00", "actor": "bob", "method": "GET", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa", "artifact_id": "7b224f6b-a543-4172-bfc5-7a373e4f62e8"}, "status": 404, "elapsed_ms": 2}
+api-1  | INFO:     172.20.0.1:65530 - "POST /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/7b224f6b-a543-4172-bfc5-7a373e4f62e8/file HTTP/1.1" 413 Content Too Large
+api-1  | {"time": "2026-11-28T20:28:39.566931+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa", "artifact_id": "7b224f6b-a543-4172-bfc5-7a373e4f62e8"}, "status": 413, "elapsed_ms": 22}
+api-1  | INFO:     172.20.0.1:65530 - "GET /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/download HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:39.579023+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/download", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa"}, "status": 200, "elapsed_ms": 11}
+api-1  | INFO:     172.20.0.1:65530 - "GET /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa/artifacts/manuscripts/download HTTP/1.1" 404 Not Found
+api-1  | {"time": "2026-11-28T20:28:39.602671+00:00", "actor": "bob", "method": "GET", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/download", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa"}, "status": 404, "elapsed_ms": 2}
+api-1  | INFO:     172.20.0.1:65530 - "DELETE /api/v1/projects/93dc8d64-34ae-4adb-a446-0c027eae2efa HTTP/1.1" 204 No Content
+api-1  | {"time": "2026-11-28T20:28:39.607008+00:00", "actor": "alice", "method": "DELETE", "route": "/api/v1/projects/{project_id}", "objects": {"project_id": "93dc8d64-34ae-4adb-a446-0c027eae2efa"}, "status": 204, "elapsed_ms": 4}
+api-1  | INFO:     127.0.0.1:52276 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:42.072477+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:52286 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:45.228695+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60950 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:48.383122+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60952 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:51.539299+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60958 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:54.692881+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57180 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:28:57.850312+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:57188 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:01.004502+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57192 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:04.164577+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46952 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:07.322518+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46956 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:10.463122+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46972 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:13.614418+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43658 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:16.773719+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43670 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:19.925568+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43682 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:23.076334+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43696 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:26.231083+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:54392 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:29.386003+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:54404 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:32.531258+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:54412 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:35.686072+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:60484 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:38.847224+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:60494 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:42.028189+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 1}
+api-1  | INFO:     127.0.0.1:60496 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:45.192575+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     172.20.0.1:64850 - "POST /api/v1/projects HTTP/1.1" 201 Created
+api-1  | {"time": "2026-11-28T20:29:46.593585+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects", "objects": {}, "status": 201, "elapsed_ms": 8}
+api-1  | INFO:     172.20.0.1:64850 - "POST /api/v1/projects/27c28ab9-3182-4bf7-be32-dcf925577e96/artifacts/manuscripts/ HTTP/1.1" 201 Created
+api-1  | {"time": "2026-11-28T20:29:46.598927+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects/{project_id}/artifacts/{artifact_type}/", "objects": {"project_id": "27c28ab9-3182-4bf7-be32-dcf925577e96", "artifact_type": "manuscripts"}, "status": 201, "elapsed_ms": 5}
+api-1  | INFO:     172.20.0.1:64850 - "POST /api/v1/projects/27c28ab9-3182-4bf7-be32-dcf925577e96/artifacts/manuscripts/640a0833-a283-42c6-8425-0136b382e574/file HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:46.605446+00:00", "actor": "alice", "method": "POST", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "27c28ab9-3182-4bf7-be32-dcf925577e96", "artifact_id": "640a0833-a283-42c6-8425-0136b382e574"}, "status": 200, "elapsed_ms": 5}
+api-1  | INFO:     172.20.0.1:64850 - "GET /api/v1/projects/27c28ab9-3182-4bf7-be32-dcf925577e96/artifacts/manuscripts/640a0833-a283-42c6-8425-0136b382e574/file HTTP/1.1" 500 Internal Server Error
+api-1  | {"time": "2026-11-28T20:29:47.066548+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "27c28ab9-3182-4bf7-be32-dcf925577e96", "artifact_id": "640a0833-a283-42c6-8425-0136b382e574"}, "status": 500, "elapsed_ms": 2}
+api-1  | INFO:     172.20.0.1:64850 - "GET /api/v1/projects/27c28ab9-3182-4bf7-be32-dcf925577e96/artifacts/manuscripts/640a0833-a283-42c6-8425-0136b382e574/file HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:47.510223+00:00", "actor": "alice", "method": "GET", "route": "/api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file", "objects": {"project_id": "27c28ab9-3182-4bf7-be32-dcf925577e96", "artifact_id": "640a0833-a283-42c6-8425-0136b382e574"}, "status": 200, "elapsed_ms": 2}
+api-1  | INFO:     172.20.0.1:64850 - "DELETE /api/v1/projects/27c28ab9-3182-4bf7-be32-dcf925577e96 HTTP/1.1" 204 No Content
+api-1  | {"time": "2026-11-28T20:29:47.513680+00:00", "actor": "alice", "method": "DELETE", "route": "/api/v1/projects/{project_id}", "objects": {"project_id": "27c28ab9-3182-4bf7-be32-dcf925577e96"}, "status": 204, "elapsed_ms": 3}
+api-1  | INFO:     127.0.0.1:57532 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:48.358980+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57544 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:51.515033+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57548 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:54.666722+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46302 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:29:57.819365+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46308 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:00.973989+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:46322 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:04.128800+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:50494 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:07.281491+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:50506 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:10.437833+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:50512 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:13.592157+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:40142 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:16.751240+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:40146 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:19.905935+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:40152 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:23.058359+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:40156 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:26.211545+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43456 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:29.368774+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43460 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:32.528555+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:43470 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:35.666043+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57432 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:38.822736+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57446 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:41.974999+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:57454 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:45.131228+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:35678 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:48.279460+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:35692 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:51.432155+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:35694 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:54.583639+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:35750 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:30:57.716019+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:35758 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:00.862399+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:35770 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:04.013665+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:58632 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:07.166032+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:58634 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:10.321433+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:58644 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:13.471182+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60232 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:16.628058+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60234 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:19.779687+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60246 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:22.924217+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:60262 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:26.079837+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:56512 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:29.236760+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:56520 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:32.388252+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:56534 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:35.540227+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:51234 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:38.694347+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:51240 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:41.850219+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:51248 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:45.003968+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:34472 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:48.157495+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:34476 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:51.311595+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:34488 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:54.463868+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:41988 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:31:57.618411+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:41994 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:32:00.772290+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:41996 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:32:03.915797+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}
+api-1  | INFO:     127.0.0.1:41348 - "GET /healthz HTTP/1.1" 200 OK
+api-1  | {"time": "2026-11-28T20:32:07.075957+00:00", "actor": null, "method": "GET", "route": "/healthz", "objects": {}, "status": 200, "elapsed_ms": 0}

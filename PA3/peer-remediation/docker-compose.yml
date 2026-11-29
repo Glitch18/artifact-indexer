@@ -1,0 +1,48 @@
+# AI Contribution Weight: 88% AI Generated / 12% Human Refactored; review completed.
+name: cs763-pa3-peer
+services:
+  db:
+    image: postgres:18-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    environment:
+      POSTGRES_DB: pa3
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    volumes:
+      - database:/var/lib/postgresql
+      - ../.secrets/postgres-password:/run/secrets/postgres-password:ro
+      - ../.secrets/db-init.sql:/docker-entrypoint-initdb.d/10-app.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d pa3"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    image: cs763-resource-hub:pa3-peer
+    ports: ["127.0.0.1:8004:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__HubDb: Host=db;Database=pa3;Username=indexer;Password=${PA3_DB_PASSWORD:?Use ../.secrets/runtime.env};Timeout=5
+      JWT_JWKS_FILE: /run/pa3/jwks.json
+      ENCRYPTION_KEY_FILE: /run/pa3/encryption.key
+      JWT_ISSUER: http://localhost:9000
+      JWT_AUDIENCE: cs763-api
+    volumes:
+      - ../.secrets/jwks.json:/run/pa3/jwks.json:ro
+      - ../.secrets/encryption.key:/run/pa3/encryption.key:ro
+    networks: [ingress, backend]
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 150
+networks:
+  ingress:
+  backend:
+    internal: true
+volumes:
+  database:

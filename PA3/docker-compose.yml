@@ -1,0 +1,74 @@
+# AI Contribution Weight: 87% AI Generated / 13% Human Refactored; review completed.
+name: cs763-pa3
+services:
+  test:
+    profiles: [test]
+    build:
+      context: ./secure-codebase
+      target: test
+    environment:
+      PA3_TEST_DATABASE_URL: postgresql+psycopg://indexer:${PA3_DB_PASSWORD:?Initialize local credentials}@db:5432/pa3
+    volumes: ["./evidence:/evidence"]
+    networks: [backend]
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    environment:
+      POSTGRES_DB: pa3
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    volumes:
+      - database:/var/lib/postgresql
+      - ./.secrets/postgres-password:/run/secrets/postgres-password:ro
+      - ./.secrets/db-init.sql:/docker-entrypoint-initdb.d/10-app.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d pa3"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: ./secure-codebase
+    image: cs763-artifact-indexer:pa3
+    ports: ["127.0.0.1:${PA3_PORT:-8003}:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://indexer:${PA3_DB_PASSWORD:?Run scripts/init_local.py and use --env-file .secrets/runtime.env}@db:5432/pa3
+      STORAGE_DIR: /data/manuscripts
+      JWT_JWKS_FILE: /run/pa3/jwks.json
+      ENCRYPTION_KEY_FILE: /run/pa3/encryption.key
+      JWT_ISSUER: http://localhost:9000
+      JWT_AUDIENCE: cs763-api
+    volumes:
+      - manuscripts:/data/manuscripts
+      - ./.secrets/jwks.json:/run/pa3/jwks.json:ro
+      - ./.secrets/encryption.key:/run/pa3/encryption.key:ro
+    networks: [ingress, backend]
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 100
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+networks:
+  ingress:
+  backend:
+    internal: true
+volumes:
+  database:
+  manuscripts:

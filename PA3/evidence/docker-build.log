@@ -1,0 +1,157 @@
+ Image cs763-artifact-indexer:pa3 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 597B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 752B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim-trixie
+#3 DONE 2.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 88B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 108.18kB done
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 done
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 0B / 11.86MB 0.2s
+#6 sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 0B / 1.27MB 0.2s
+#6 sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea6af2ae3e011d30b85 246B / 246B 0.3s done
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 2.10MB / 11.86MB 0.8s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 4.19MB / 11.86MB 0.9s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 5.24MB / 11.86MB 1.1s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 6.29MB / 11.86MB 1.2s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 7.34MB / 11.86MB 1.4s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 8.39MB / 11.86MB 1.5s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 9.44MB / 11.86MB 1.7s
+#6 sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 1.27MB / 1.27MB 1.6s done
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 11.86MB / 11.86MB 1.8s
+#6 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 11.86MB / 11.86MB 1.8s done
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 2.10MB / 30.20MB 2.1s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 4.19MB / 30.20MB 2.6s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 6.29MB / 30.20MB 2.9s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 8.39MB / 30.20MB 3.0s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 10.49MB / 30.20MB 3.2s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 13.63MB / 30.20MB 3.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 15.73MB / 30.20MB 3.6s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 18.87MB / 30.20MB 3.9s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 20.97MB / 30.20MB 4.1s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 24.12MB / 30.20MB 4.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 26.21MB / 30.20MB 4.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 29.36MB / 30.20MB 4.8s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 4.9s done
+#6 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#6 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.4s done
+#6 DONE 5.3s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 extracting sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 0.0s done
+#6 extracting sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb
+#6 extracting sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 0.2s done
+#6 DONE 5.5s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 extracting sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea6af2ae3e011d30b85 done
+#6 DONE 5.5s
+
+#7 [builder 2/4] WORKDIR /build
+#7 ...
+
+#8 [stage-1 2/5] WORKDIR /app
+#8 DONE 0.2s
+
+#7 [builder 2/4] WORKDIR /build
+#7 DONE 0.2s
+
+#9 [builder 3/4] COPY requirements.txt .
+#9 DONE 0.0s
+
+#10 [stage-1 3/5] RUN useradd --uid 10001 --create-home app && mkdir -p /data/manuscripts && chown -R app:app /data
+#10 DONE 0.1s
+
+#11 [builder 4/4] RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir --require-hashes -r requirements.txt
+#11 1.441 Ignoring tzdata: markers 'sys_platform == "win32"' don't match your environment
+#11 1.479 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 3))
+#11 1.569   Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#11 1.581 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 7))
+#11 1.587   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#11 1.612 Collecting anyio==4.16.0 (from -r requirements.txt (line 11))
+#11 1.621   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#11 1.716 Collecting cffi==2.1.1 (from -r requirements.txt (line 17))
+#11 1.723   Downloading cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (222 kB)
+#11 1.765 Collecting click==8.5.1 (from -r requirements.txt (line 34))
+#11 1.772   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#11 1.889 Collecting cryptography==47.0.0 (from -r requirements.txt (line 38))
+#11 1.897   Downloading cryptography-47.0.0-cp311-abi3-manylinux_2_34_aarch64.whl (4.7 MB)
+#11 2.459      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 8.4 MB/s  0:00:00
+#11 2.761 Collecting fastapi==0.165.0 (from -r requirements.txt (line 71))
+#11 2.769   Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#11 2.800 Collecting h11==0.16.0 (from -r requirements.txt (line 75))
+#11 2.807   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#11 2.821 Collecting idna==3.20 (from -r requirements.txt (line 79))
+#11 2.828   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#11 2.850 Collecting opentelemetry-api==1.45.2 (from -r requirements.txt (line 83))
+#11 2.858   Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#11 2.876 Collecting psycopg==3.3.9 (from -r requirements.txt (line 87))
+#11 2.884   Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#11 3.003 Collecting psycopg-binary==3.3.9 (from -r requirements.txt (line 91))
+#11 3.012   Downloading psycopg_binary-3.3.9-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.1 MB)
+#11 3.406      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 10.6 MB/s  0:00:00
+#11 3.422 Collecting pycparser==3.12 (from -r requirements.txt (line 104))
+#11 3.432   Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#11 3.504 Collecting pydantic==2.14.4 (from -r requirements.txt (line 108))
+#11 3.511   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#11 3.914 Collecting pydantic-core==2.50.5 (from -r requirements.txt (line 112))
+#11 3.921   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#11 4.122      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.8 MB/s  0:00:00
+#11 4.137 Collecting pyjwt==2.15.1 (from -r requirements.txt (line 133))
+#11 4.144   Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#11 4.157 Collecting python-multipart==0.0.34 (from -r requirements.txt (line 137))
+#11 4.163   Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#11 4.352 Collecting sqlalchemy==2.1.9 (from -r requirements.txt (line 141))
+#11 4.360   Downloading sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.6 MB)
+#11 4.786      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 10.9 MB/s  0:00:00
+#11 4.814 Collecting starlette==1.10.0 (from -r requirements.txt (line 155))
+#11 4.822   Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#11 4.841 Collecting typing-extensions==4.16.0 (from -r requirements.txt (line 159))
+#11 4.854   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#11 4.863 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 170))
+#11 4.871   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#11 4.891 Collecting uvicorn==0.55.0 (from -r requirements.txt (line 180))
+#11 4.898   Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#11 4.942 Installing collected packages: typing-extensions, python-multipart, pyjwt, pycparser, psycopg-binary, psycopg, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pydantic-core, opentelemetry-api, cffi, anyio, starlette, pydantic, cryptography, fastapi
+#11 6.079 
+#11 6.080 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 cffi-2.1.1 click-8.5.1 cryptography-47.0.0 fastapi-0.165.0 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.2 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyjwt-2.15.1 python-multipart-0.0.34 sqlalchemy-2.1.9 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#11 6.081 
+#11 6.081 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#11 6.081 [notice] To update, run: /opt/venv/bin/python -m pip install --upgrade pip
+#11 DONE 6.2s
+
+#12 [stage-1 4/5] COPY --from=builder /opt/venv /opt/venv
+#12 DONE 0.2s
+
+#13 [stage-1 5/5] COPY app ./app
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 1.5s done
+#14 exporting manifest sha256:b39e0253940885fdbe3dc95fc11128bafcc8d49d15b469f844e663c62ee897d1 done
+#14 exporting config sha256:fa33cb017f2446408c41213bac0d9938606cd3a762364662a175e45a9b42e9e3 done
+#14 exporting attestation manifest sha256:a360d7c110f79891e36c49f760c348fdbbfee08397c735da85772b52d510bfc9 done
+#14 exporting manifest list sha256:22669b2732cec8aa9ebf82ac85bbaedcb370583e8d8ab0c7c00078ec0d3530ca done
+#14 naming to docker.io/library/cs763-artifact-indexer:pa3 done
+#14 unpacking to docker.io/library/cs763-artifact-indexer:pa3
+#14 unpacking to docker.io/library/cs763-artifact-indexer:pa3 1.0s done
+#14 DONE 2.5s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image cs763-artifact-indexer:pa3 Built 

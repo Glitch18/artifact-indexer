@@ -1,0 +1,537 @@
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Data/HubDbContext.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Data/HubDbContext.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Replace primary constructors with regular constructors so Semgrep's C# parser can read the file"
+@@ -89,14 +91,16 @@
+         model.Entity<LicenseKey>(e =>
+         {
+             e.ToTable("license_keys");
+-            e.Property(x => x.Key).HasMaxLength(100);
+-            e.HasIndex(x => new { x.AssetId, x.Key }).IsUnique();
++            e.Property(x => x.EncryptedKey).HasMaxLength(1024);
++            e.Property(x => x.KeyFingerprint).HasMaxLength(64);
++            e.HasIndex(x => new { x.AssetId, x.KeyFingerprint }).IsUnique();
+             e.HasIndex(x => x.IssuedTicketId);
+             e.HasOne<Ticket>().WithMany().HasForeignKey(x => x.IssuedTicketId).OnDelete(DeleteBehavior.Restrict);
+         });
+ 
+         model.Entity<Ticket>(e =>
+         {
++            e.HasQueryFilter(t => !t.Deleted);
+             e.ToTable("tickets", t =>
+                 t.HasCheckConstraint("ck_tickets_course_xor_lab", "(\"CourseId\" IS NULL) <> (\"ResearchLabId\" IS NULL)"));
+             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Domain/Entities.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Domain/Entities.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Build the Resource Allocation & Help Desk Hub from spec-domain2.md, test first"
+@@ -38,6 +40,7 @@
+ /// <summary>Logged for every ticket state change and every allocation attempt (spec 6.13).</summary>
+ public enum TicketEventType
+ {
++    Deleted,
+     Submitted,
+     Updated,
+     Approved,
+@@ -117,7 +120,16 @@
+ {
+     public Guid Id { get; set; }
+     public Guid AssetId { get; set; }
+-    public string Key { get; set; } = "";
++    public string EncryptedKey { get; set; } = "";
++    public string KeyFingerprint { get; set; } = "";
++    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
++    public string Key {
++        get => ResourceHub.Api.Security.FieldVault.Open(EncryptedKey, Id, AssetId);
++        set {
++            EncryptedKey = ResourceHub.Api.Security.FieldVault.Seal(value, Id, AssetId);
++            KeyFingerprint = ResourceHub.Api.Security.FieldVault.Fingerprint(value);
++        }
++    }
+     public Guid? IssuedTicketId { get; set; }
+     public Guid? AllocationId { get; set; }
+     public DateTimeOffset? IssuedAt { get; set; }
+@@ -127,6 +139,7 @@
+ 
+ public class Ticket
+ {
++    public bool Deleted { get; set; }
+     public Guid Id { get; set; }
+     public Guid RequesterId { get; set; }
+     public Guid? CourseId { get; set; }
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Endpoints/AssetEndpoints.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Endpoints/AssetEndpoints.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Build the Resource Allocation & Help Desk Hub from spec-domain2.md, test first"
+@@ -74,7 +76,7 @@
+         await tx.CommitAsync(ct);
+ 
+         var wasOverdue = now > device.DueAt;
+-        log.LogInformation("Device {Token} of asset {AssetId} returned by {ActorId} (overdue: {Overdue})", token, assetId, actor!.Id, wasOverdue);
++        log.LogInformation("Device return for asset {AssetId} by {ActorId} (overdue: {Overdue})", assetId, actor!.Id, wasOverdue);
+ 
+         return Results.Ok(new ReturnResultDto(
+             device.Token, assetId, device.TicketId, device.CheckedOutAt, device.DueAt, now,
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Endpoints/HealthEndpoints.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Endpoints/HealthEndpoints.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Build the Resource Allocation & Help Desk Hub from spec-domain2.md, test first"
+@@ -29,6 +31,6 @@
+             return reachable
+                 ? Results.Ok(new { status = "healthy", database = "reachable" })
+                 : Results.Json(new { status = "unhealthy", database = "unreachable" }, statusCode: StatusCodes.Status503ServiceUnavailable);
+-        });
++        }).AllowAnonymous();
+     }
+ }
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Endpoints/TicketEndpoints.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Endpoints/TicketEndpoints.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Build the Resource Allocation & Help Desk Hub from spec-domain2.md, test first"
+@@ -11,6 +13,7 @@
+ using ResourceHub.Api.Data;
+ using ResourceHub.Api.Domain;
+ using ResourceHub.Api.Services;
++using ResourceHub.Api.Security;
+ 
+ namespace ResourceHub.Api.Endpoints;
+ 
+@@ -198,7 +201,8 @@
+             return Problems.Conflict("Only pending tickets can be deleted.", $"The ticket is {Lower(ticket.Status)}.");
+         }
+ 
+-        db.Tickets.Remove(ticket);
++        ticket.Deleted = true;
++        db.TicketEvents.Add(TicketEvents.Create(ticketId, TicketEventType.Deleted, ticket.Status, ticket.Status, actor.Id, DateTimeOffset.UtcNow, "Ticket soft-deleted"));
+         await db.SaveChangesAsync(ct);
+         await tx.CommitAsync(ct);
+         log.LogInformation("Pending ticket {TicketId} deleted by {ActorId}", ticketId, actor.Id);
+@@ -208,7 +212,7 @@
+     private static string Lower(TicketStatus status) => status.ToString().ToLowerInvariant();
+ 
+     private static async Task<IResult> ListAsync(
+-        HubDbContext db, CancellationToken ct,
++        HttpContext http, HubDbContext db, CancellationToken ct,
+         string? status = null, string? assetCategory = null, Guid? courseId = null, Guid? researchLabId = null,
+         Guid? projectId = null, int? page = null, int? pageSize = null)
+     {
+@@ -227,7 +231,9 @@
+             return errors.ToResult();
+         }
+ 
+-        var q = db.Tickets.AsNoTracking();
++        var (actor, denied) = await Actors.RequireAsync(http, db, ct);
++        if (denied is not null) return denied;
++        var q = TicketPolicy.VisibleTo(db.Tickets.AsNoTracking(), actor!);
+         if (statuses.Count > 0)
+         {
+             q = q.Where(t => statuses.Contains(t.Status));
+@@ -305,9 +311,11 @@
+         return Results.Created($"/api/v1/assets/tickets/{ticket.Id}", TicketViews.ToDto(saved));
+     }
+ 
+-    private static async Task<IResult> GetAsync(Guid ticketId, HubDbContext db, CancellationToken ct)
+-    {
+-        var ticket = await WithItems(db).Include(t => t.Events).AsNoTracking().AsSplitQuery()
++    private static async Task<IResult> GetAsync(Guid ticketId, HttpContext http, HubDbContext db, CancellationToken ct)
++    {
++        var (actor, denied) = await Actors.RequireAsync(http, db, ct);
++        if (denied is not null) return denied;
++        var ticket = await TicketPolicy.VisibleTo(WithItems(db).Include(t => t.Events).AsNoTracking().AsSplitQuery(), actor!)
+             .FirstOrDefaultAsync(t => t.Id == ticketId, ct);
+         return ticket is null
+             ? Problems.NotFound("Ticket not found.")
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Program.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Program.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Remove 'public partial class Program;' so Semgrep's C# parser can read the file, if tests still build without it"
+@@ -11,8 +13,13 @@
+ using Microsoft.EntityFrameworkCore;
+ using ResourceHub.Api.Data;
+ using ResourceHub.Api.Endpoints;
++using System.Threading.RateLimiting;
++using Microsoft.AspNetCore.RateLimiting;
+ 
+ var builder = WebApplication.CreateBuilder(args);
++builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1024 * 1024);
++ResourceHub.Api.Security.JwtSecurity.AddLocalJwt(builder);
++ResourceHub.Api.Security.FieldVault.Initialize(builder.Configuration["ENCRYPTION_KEY_FILE"] ?? throw new InvalidOperationException("ENCRYPTION_KEY_FILE required"));
+ 
+ var connectionString = builder.Configuration.GetConnectionString("HubDb");
+ if (string.IsNullOrWhiteSpace(connectionString))
+@@ -24,15 +31,30 @@
+ builder.Services.AddSingleton(TimeProvider.System);
+ builder.Services.AddScoped<ResourceHub.Api.Services.AllocationService>();
+ builder.Services.AddProblemDetails();
++builder.Services.AddRateLimiter(options =>
++{
++    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
++    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(_ =>
++        RateLimitPartition.GetConcurrencyLimiter("global", _ => new ConcurrencyLimiterOptions { PermitLimit = 16, QueueLimit = 0 }));
++});
+ builder.Services.ConfigureHttpJsonOptions(options =>
+ {
+     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false));
+     options.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
++    options.SerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow;
+ });
+ 
+ var app = builder.Build();
+ 
+ app.UseExceptionHandler();
++app.UseAuthentication();
++app.UseAuthorization();
++app.UseRateLimiter();
++app.Use(async (context, next) => {
++    context.Response.Headers.CacheControl = "no-store";
++    context.Response.Headers.XContentTypeOptions = "nosniff";
++    await next();
++});
+ app.UseStatusCodePages();
+ 
+ // Create or upgrade the schema (and the static mock data) before serving requests.
+@@ -42,7 +64,7 @@
+     var db = scope.ServiceProvider.GetRequiredService<HubDbContext>();
+     try
+     {
+-        await db.Database.MigrateAsync();
++        await db.Database.EnsureCreatedAsync();
+     }
+     catch (Exception ex) when (ex is Npgsql.NpgsqlException or TimeoutException or InvalidOperationException)
+     {
+--- a/PA2/functional-codebase/src/ResourceHub.Api/ResourceHub.Api.csproj
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/ResourceHub.Api.csproj
+@@ -18,6 +18,7 @@
+   </PropertyGroup>
+ 
+   <ItemGroup>
++    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+       <PrivateAssets>all</PrivateAssets>
+       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Security/FieldVault.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Security/FieldVault.cs
+@@ -0,0 +1,43 @@
++using System.Security.Cryptography;
++using System.Text;
++
++namespace ResourceHub.Api.Security;
++
++/// <summary>Application encryption for license keys. Single active key; fresh PA3 DB only.</summary>
++public static class FieldVault
++{
++    private static byte[]? key;
++    public static void Initialize(string path)
++    {
++        key = File.ReadAllBytes(path);
++        if (key.Length != 32) throw new InvalidOperationException("32-byte encryption key required");
++    }
++    private static byte[] Key => key ?? throw new InvalidOperationException("Encryption key not loaded");
++    public static string Seal(string value, Guid id, Guid assetId)
++    {
++        var nonce = RandomNumberGenerator.GetBytes(12);
++        var data = Encoding.UTF8.GetBytes(value);
++        var cipher = new byte[data.Length];
++        var tag = new byte[16];
++        using var aes = new AesGcm(Key, 16);
++        aes.Encrypt(nonce, data, cipher, tag, Encoding.UTF8.GetBytes($"license:{id}:{assetId}:v1"));
++        return "v1:" + Convert.ToBase64String([.. nonce, .. tag, .. cipher]);
++    }
++    public static string Open(string value, Guid id, Guid assetId)
++    {
++        if (!value.StartsWith("v1:", StringComparison.Ordinal)) throw new CryptographicException("Invalid envelope");
++        var data = Convert.FromBase64String(value[3..]);
++        if (data.Length < 28) throw new CryptographicException("Invalid envelope");
++        var plain = new byte[data.Length - 28];
++        using var aes = new AesGcm(Key, 16);
++        aes.Decrypt(data.AsSpan(0, 12), data.AsSpan(28), data.AsSpan(12, 16), plain, Encoding.UTF8.GetBytes($"license:{id}:{assetId}:v1"));
++        return Encoding.UTF8.GetString(plain);
++    }
++    public static string Fingerprint(string value)
++    {
++        // Derive a separate, purpose-specific MAC key; never use raw encryption key as the MAC key.
++        var macKey = HMACSHA256.HashData(Key, Encoding.UTF8.GetBytes("pa3:license-fingerprint:v1"));
++        return Convert.ToHexString(HMACSHA256.HashData(macKey, Encoding.UTF8.GetBytes(value)));
++    }
++}
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Security/JwtSecurity.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Security/JwtSecurity.cs
+@@ -0,0 +1,71 @@
++using System.Security.Claims;
++using System.Text.Json;
++using Microsoft.AspNetCore.Authentication.JwtBearer;
++using Microsoft.AspNetCore.Authorization;
++using Microsoft.IdentityModel.Tokens;
++
++namespace ResourceHub.Api.Security;
++
++public static class JwtSecurity
++{
++    public static void AddLocalJwt(this WebApplicationBuilder builder)
++    {
++        var path = builder.Configuration["JWT_JWKS_FILE"] ?? throw new InvalidOperationException("JWT_JWKS_FILE required");
++        var jwks = new JsonWebKeySet(File.ReadAllText(path));
++        var keys = jwks.Keys.Where(k => k.Kty is "RSA" or "EC" && k.Use is null or "sig").ToArray();
++        if (keys.Length == 0 || keys.Any(k => string.IsNullOrEmpty(k.Kid) || k.HasPrivateKey)
++            || keys.Select(k => k.Kid).Distinct().Count() != keys.Length)
++            throw new InvalidOperationException("Unique public JWKS keys required");
++        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
++        {
++            options.MapInboundClaims = false;
++            options.IncludeErrorDetails = false;
++            options.TokenValidationParameters = new TokenValidationParameters
++            {
++                ValidateIssuerSigningKey = true, RequireSignedTokens = true,
++                ValidateIssuer = true, ValidIssuer = builder.Configuration["JWT_ISSUER"] ?? "http://localhost:9000",
++                ValidateAudience = true, ValidAudience = builder.Configuration["JWT_AUDIENCE"] ?? "cs763-api",
++                ValidateLifetime = true, RequireExpirationTime = true, ClockSkew = TimeSpan.Zero,
++                ValidAlgorithms = [SecurityAlgorithms.RsaSha256, SecurityAlgorithms.EcdsaSha256],
++                IssuerSigningKeyResolver = (_, _, kid, _) => keys.Where(k => k.Kid == kid),
++                NameClaimType = "sub", RoleClaimType = "roles",
++            };
++            options.Events = new JwtBearerEvents
++            {
++                OnMessageReceived = context =>
++                {
++                    var authorization = context.Request.Headers.Authorization.ToString();
++                    if (!authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)) return Task.CompletedTask;
++                    var token = authorization[7..].Trim();
++                    try
++                    {
++                        if (token.Length > 8192) throw new FormatException();
++                        var parts = token.Split('.');
++                        if (parts.Length != 3) throw new FormatException();
++                        using var header = JsonDocument.Parse(Base64UrlEncoder.DecodeBytes(parts[0]));
++                        if (new[] { "jku", "jwk", "x5u", "x5c", "crit", "b64" }.Any(p => header.RootElement.TryGetProperty(p, out _)))
++                            throw new FormatException();
++                        using var payload = JsonDocument.Parse(Base64UrlEncoder.DecodeBytes(parts[1]));
++                        foreach (var claim in new[] { "exp", "iat", "nbf" })
++                            if (payload.RootElement.TryGetProperty(claim, out var value) && !value.TryGetInt64(out _)) throw new FormatException();
++                        if (payload.RootElement.TryGetProperty("iat", out var issued) && issued.GetInt64() > DateTimeOffset.UtcNow.ToUnixTimeSeconds())
++                            throw new FormatException();
++                    }
++                    catch (Exception ex) when (ex is FormatException or JsonException or InvalidOperationException or ArgumentException)
++                    {
++                        context.Fail("Invalid token");
++                    }
++                    return Task.CompletedTask;
++                },
++                OnTokenValidated = context =>
++                {
++                    if (!Guid.TryParse(context.Principal?.FindFirstValue("sub"), out _)) context.Fail("Invalid subject");
++                    return Task.CompletedTask;
++                },
++            };
++        });
++        builder.Services.AddAuthorization(options => options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
++    }
++}
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Security/TicketPolicy.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Security/TicketPolicy.cs
+@@ -0,0 +1,17 @@
++using ResourceHub.Api.Domain;
++using ResourceHub.Api.Services;
++
++namespace ResourceHub.Api.Security;
++
++public static class TicketPolicy
++{
++    // Scope reads before pagination/counting; do not leak another group's totals.
++    public static IQueryable<Ticket> VisibleTo(IQueryable<Ticket> query, Actor actor) => actor.Role switch
++    {
++        UserRole.Administrator or UserRole.ItDirector => query,
++        UserRole.CourseInstructor => query.Where(t => t.RequesterId == actor.Id || t.CourseId == actor.CourseId && t.CourseId != null),
++        UserRole.LabAdvisor => query.Where(t => t.RequesterId == actor.Id || t.ResearchLabId == actor.ResearchLabId && t.ResearchLabId != null),
++        _ => query.Where(_ => false),
++    };
++}
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Services/Actors.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Services/Actors.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Build the Resource Allocation & Help Desk Hub from spec-domain2.md, test first"
+@@ -15,8 +17,8 @@
+ public sealed record Actor(Guid Id, string Name, UserRole Role, Guid? CourseId, Guid? ResearchLabId);
+ 
+ /// <summary>
+-/// Authentication is out of scope, so callers identify themselves with one of the seeded
+-/// mock users in the X-User-Id header. Missing or unknown ids get 401; the wrong role gets 403.
++/// PA3 resolves only the cryptographically verified sub to a seeded local user.
++/// Local database roles and affiliations remain authoritative; X-User-Id is ignored.
+ /// </summary>
+ public static class Actors
+ {
+@@ -25,16 +27,16 @@
+     public static async Task<(Actor? Actor, IResult? Error)> RequireAsync(
+         HttpContext http, HubDbContext db, CancellationToken ct, params UserRole[] allowed)
+     {
+-        var raw = http.Request.Headers[Header].ToString();
+-        if (!Guid.TryParse(raw, out var userId))
++        var raw = http.User.FindFirst("sub")?.Value;
++        if (http.User.Identity?.IsAuthenticated != true || !Guid.TryParse(raw, out var userId))
+         {
+-            return (null, Problems.Unauthorized($"Send the id of a known user in the {Header} header."));
++            return (null, Problems.Unauthorized("Verified identity required."));
+         }
+ 
+         var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId, ct);
+         if (user is null)
+         {
+-            return (null, Problems.Unauthorized($"The {Header} header does not name a known user."));
++            return (null, Problems.Unauthorized("Unknown verified identity."));
+         }
+ 
+         var actor = new Actor(user.Id, user.Name, user.Role, user.CourseId, user.ResearchLabId);
+--- a/PA2/functional-codebase/src/ResourceHub.Api/Services/Query.cs
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/Services/Query.cs
+@@ -1,3 +1,5 @@
++// PA3 modification: Codex, 2026-11-29; 100% AI changes / 0% human refactoring; review pending.
++// Earlier verification/header claims below describe the peer PA2 baseline only.
+ // Tool: Claude Code (Claude Opus 5.5)
+ // Language stack: C# / ASP.NET Core (.NET 10), PostgreSQL 18, EF Core
+ // Prompt Summary: "Build the Resource Allocation & Help Desk Hub from spec-domain2.md, test first"
+@@ -19,7 +21,7 @@
+     {
+         var p = page ?? 1;
+         var size = pageSize ?? DefaultPageSize;
+-        if (p < 1)
++        if (p < 1 || p > 10000)
+         {
+             errors.Add("page", "Must be 1 or more.");
+         }
+--- a/PA2/functional-codebase/src/ResourceHub.Api/appsettings.Development.json
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/appsettings.Development.json
+@@ -1,5 +1 @@
+-{
+-  "ConnectionStrings": {
+-    "HubDb": "Host=localhost;Port=5432;Database=resourcehub;Username=resourcehub;Password=resourcehub_dev;Timeout=5"
+-  }
+-}
++{"Logging":{"LogLevel":{"Default":"Information","Microsoft.AspNetCore":"Warning"}}}
+--- a/PA2/functional-codebase/src/ResourceHub.Api/packages.lock.json
++++ b/PA3/peer-remediation/secure-codebase/src/ResourceHub.Api/packages.lock.json
+@@ -2,6 +2,15 @@
+   "version": 1,
+   "dependencies": {
+     "net10.0": {
++      "Microsoft.AspNetCore.Authentication.JwtBearer": {
++        "type": "Direct",
++        "requested": "[10.0.15, )",
++        "resolved": "10.0.15",
++        "contentHash": "Y8VbPrQuABpTkMrqO/K2URdfqBBheri/YDcB+sO530arpqsy7vsd/go/YfEP8XaRkACWPQV2gPxedl7dnxp0zg==",
++        "dependencies": {
++          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
++        }
++      },
+       "Microsoft.EntityFrameworkCore.Design": {
+         "type": "Direct",
+         "requested": "[10.0.15, )",
+@@ -44,6 +53,11 @@
+         "resolved": "2.14.1",
+         "contentHash": "lQKvtaTDOXnoVJ20ibTuSIOf2i0uO0MPbDhd1jm238I+U/2ZnRENj0cktKZhtchBMtCUSRQ5v4xBCUbKNmyVMw=="
+       },
++      "Microsoft.Bcl.Cryptography": {
++        "type": "Transitive",
++        "resolved": "10.0.2",
++        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
++      },
+       "Microsoft.Build.Framework": {
+         "type": "Transitive",
+         "resolved": "18.0.2",
+@@ -132,6 +146,53 @@
+         "type": "Transitive",
+         "resolved": "10.0.15",
+         "contentHash": "087ome/PndkacsUGmB6OoTyhQ3UwoSRqv9odKbvdD4h3o6TqSIVIK/v1WaNKZ/oiMUVuMcV0l2yXdt55RHRxGw=="
++      },
++      "Microsoft.IdentityModel.Abstractions": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "HJbo/lnSfNHUfphPRT910poQc4T2/9+8svFLvzuaYHGAOJ2Tu+oEDqpX0BVP3BJ4OuUM1kylEKyaiX2fCAK3Cw=="
++      },
++      "Microsoft.IdentityModel.JsonWebTokens": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "ui3fuBT4fs8kdKfBthI4NzLYIBIneEVS8UrL1JVBzAn80UiKmngBBi0BEByE7n/9c+EElcfFlCMFFTqpkBSLNA==",
++        "dependencies": {
++          "Microsoft.IdentityModel.Tokens": "8.19.2"
++        }
++      },
++      "Microsoft.IdentityModel.Logging": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "r5YLDIxGOnkVJHrqXv/iD1FM1CgGrQOdriXuvuWvTPmKbnGANhEysq9XKmN6IHjf2a+9bAGEpnoRBsAQlvJU5w==",
++        "dependencies": {
++          "Microsoft.IdentityModel.Abstractions": "8.19.2"
++        }
++      },
++      "Microsoft.IdentityModel.Protocols": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "sGxSsSrZXNmca6D+jHH2rVRyo2nNRd/g4H9CFbPmLLq0xgoH1U0orLWE5minfijw7+zq49tBs7txenbfAErRoQ==",
++        "dependencies": {
++          "Microsoft.IdentityModel.Tokens": "8.19.2"
++        }
++      },
++      "Microsoft.IdentityModel.Protocols.OpenIdConnect": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "1XOcyY36cVymzE3qKdzKaUEZ4Pzt7ZpSa14JZoPPK1NLFUkQDs85TCqpV6XDo0YjFXj6nVK00AfOHppjghjhtw==",
++        "dependencies": {
++          "Microsoft.IdentityModel.Protocols": "8.19.2",
++          "System.IdentityModel.Tokens.Jwt": "8.19.2"
++        }
++      },
++      "Microsoft.IdentityModel.Tokens": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "GtPC1S02uH1gOO4fQ+zRysIicKmEXaYFP8PIkdJYXqMyruYhopre4ozVHp0XiDSA0+GJvOZH9prxCPvgBMg4Ww==",
++        "dependencies": {
++          "Microsoft.Bcl.Cryptography": "10.0.2",
++          "Microsoft.IdentityModel.Logging": "8.19.2"
++        }
+       },
+       "Microsoft.VisualStudio.SolutionPersistence": {
+         "type": "Transitive",
+@@ -208,6 +269,15 @@
+           "System.Composition.Hosting": "9.0.0",
+           "System.Composition.Runtime": "9.0.0"
+         }
++      },
++      "System.IdentityModel.Tokens.Jwt": {
++        "type": "Transitive",
++        "resolved": "8.19.2",
++        "contentHash": "gqhDC/icByKEutygpr+OFgAmjwTVowyzFjWB8K0q1ww8uFj5a1BQNL+QvijUl9uhq4p8OdDwcAIrjVC+eC9FVA==",
++        "dependencies": {
++          "Microsoft.IdentityModel.JsonWebTokens": "8.19.2",
++          "Microsoft.IdentityModel.Tokens": "8.19.2"
++        }
+       }
+     }
+   }

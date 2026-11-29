@@ -1,0 +1,81 @@
+# Stack: GitHub Actions / Python 3.13 / Docker; AI contribution: 100%; human review pending.
+name: PA2 baseline and audit
+on:
+  push:
+    branches: [main]
+    paths: ['PA2/**', '.github/workflows/pa2.yml']
+    tags: ['assignment-2-*']
+  pull_request:
+    paths: ['PA2/**', '.github/workflows/pa2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Install locked baseline and record identity
+        working-directory: PA2/functional-codebase
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          python -m pip install uv==0.13.5
+          uv sync --frozen
+          git rev-parse HEAD > ../evidence/source-commit.txt
+          date -u +%FT%TZ > ../evidence/run-started.txt
+          python --version > ../evidence/python-version.txt
+          uv export --frozen --no-dev --no-emit-project --no-header --output-file /tmp/pa2-requirements.txt
+          diff -u requirements.txt /tmp/pa2-requirements.txt
+      - name: Local API integration tests
+        working-directory: PA2/functional-codebase
+        run: |
+          set -euo pipefail
+          uv run --frozen pytest -q --junitxml=../evidence/pytest-local.xml 2>&1 | tee ../evidence/tests-local.log
+      - name: Build and start isolated PostgreSQL application
+        working-directory: PA2
+        run: |
+          set -euo pipefail
+          docker compose build 2>&1 | tee evidence/docker-build.log
+          docker compose up -d --wait --wait-timeout 120 2>&1 | tee evidence/compose-up.log
+          docker image inspect cs763-artifact-indexer:pa2 > evidence/image-inspect.json
+      - name: Real PostgreSQL API tests
+        working-directory: PA2/functional-codebase
+        run: |
+          set -euo pipefail
+          PA2_BASE_URL=http://127.0.0.1:8002 uv run --frozen pytest -q --junitxml=../evidence/pytest-postgres.xml 2>&1 | tee ../evidence/tests-postgres.log
+      - name: Semgrep raw telemetry
+        working-directory: PA2
+        run: bash scripts/scan_semgrep.sh
+      - name: Dependency and image telemetry
+        working-directory: PA2
+        run: bash scripts/scan_trivy.sh
+      - name: SonarQube raw telemetry
+        working-directory: PA2
+        run: python scripts/scan_sonar.py
+      - name: Source fingerprint and evidence integrity
+        working-directory: PA2
+        run: |
+          python scripts/fingerprint.py
+          python scripts/check_evidence.py
+      - name: Collect logs and stop assignment services
+        if: always()
+        working-directory: PA2
+        run: |
+          mkdir -p evidence
+          docker compose logs --no-color > evidence/compose.log 2>&1
+          docker compose down
+          docker logs cs763-pa2-sonar > evidence/sonar-server.log 2>&1 || true
+          docker stop cs763-pa2-sonar || true
+          docker rm cs763-pa2-sonar || true
+          docker network rm cs763-pa2-scanners || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pa2-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: PA2/evidence/
+          if-no-files-found: error

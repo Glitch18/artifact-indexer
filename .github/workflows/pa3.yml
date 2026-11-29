@@ -1,0 +1,66 @@
+# AI Contribution Weight: 100% AI Generated / 0% Human Refactored; review pending.
+name: PA3 dual-service security verification
+on:
+  push:
+    paths: ['PA3/**', '.github/workflows/pa3.yml']
+  pull_request:
+    paths: ['PA3/**', '.github/workflows/pa3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Install locked test environment and create ephemeral fixture secrets
+        run: |
+          python -m pip install --require-hashes -r PA3/secure-codebase/requirements-test.txt
+          python PA3/scripts/init_local.py
+      - name: SQLite regression suite
+        working-directory: PA3/secure-codebase
+        run: python -m pytest -q --junitxml=../evidence/pytest-sqlite.xml
+      - name: Build own service and run PostgreSQL regressions
+        working-directory: PA3
+        run: |
+          docker compose --env-file .secrets/runtime.env up --build -d --wait --wait-timeout 120
+          docker compose --env-file .secrets/runtime.env --profile test run --build --rm test
+      - name: Build paired peer remediation
+        working-directory: PA3/peer-remediation
+        run: |
+          docker compose --env-file ../.secrets/runtime.env up --build -d
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8004/api/v1/health > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Both live APIs and storage integrity
+        run: |
+          python -m pytest PA3/scripts/test_live.py -q --junitxml=PA3/evidence/pytest-live.xml
+          python PA3/scripts/verify_storage.py
+      - name: Source and dependency telemetry
+        working-directory: PA3
+        run: |
+          bash scripts/scan_semgrep.sh
+          bash scripts/scan_trivy.sh
+          python scripts/fingerprint.py
+          python scripts/check_evidence.py
+      - name: Stop isolated stacks
+        if: always()
+        working-directory: PA3
+        run: |
+          docker compose --env-file .secrets/runtime.env logs --no-color > evidence/compose.log 2>&1 || true
+          docker compose --env-file .secrets/runtime.env down || true
+          cd peer-remediation
+          docker compose --env-file ../.secrets/runtime.env logs --no-color > ../evidence/peer-compose.log 2>&1 || true
+          docker compose --env-file ../.secrets/runtime.env down || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pa3-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: PA3/evidence/
+          if-no-files-found: error

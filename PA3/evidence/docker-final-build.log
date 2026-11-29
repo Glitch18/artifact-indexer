@@ -1,0 +1,140 @@
+ Image cs763-artifact-indexer:pa3 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 597B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.37kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 82B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 13.68kB done
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 done
+#6 DONE 0.0s
+
+#7 [builder 2/4] WORKDIR /build
+#7 CACHED
+
+#8 [builder 3/4] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [builder 4/4] RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir --require-hashes -r requirements.txt
+#9 1.577 Ignoring tzdata: markers 'sys_platform == "win32"' don't match your environment
+#9 1.620 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 3))
+#9 1.656   Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#9 1.667 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 7))
+#9 1.676   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 1.701 Collecting anyio==4.16.0 (from -r requirements.txt (line 11))
+#9 1.710   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 1.802 Collecting cffi==2.1.1 (from -r requirements.txt (line 17))
+#9 1.810   Downloading cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (222 kB)
+#9 1.840 Collecting click==8.5.1 (from -r requirements.txt (line 34))
+#9 1.847   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 1.960 Collecting cryptography==50.0.2 (from -r requirements.txt (line 38))
+#9 1.969   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl (4.7 MB)
+#9 2.376      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 11.7 MB/s  0:00:00
+#9 2.406 Collecting fastapi==0.165.0 (from -r requirements.txt (line 82))
+#9 2.414   Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#9 2.439 Collecting h11==0.16.0 (from -r requirements.txt (line 86))
+#9 2.446   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 2.459 Collecting idna==3.20 (from -r requirements.txt (line 90))
+#9 2.467   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#9 2.730 Collecting opentelemetry-api==1.45.2 (from -r requirements.txt (line 94))
+#9 2.738   Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#9 2.756 Collecting psycopg==3.3.9 (from -r requirements.txt (line 98))
+#9 2.764   Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#9 2.883 Collecting psycopg-binary==3.3.9 (from -r requirements.txt (line 102))
+#9 2.892   Downloading psycopg_binary-3.3.9-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.1 MB)
+#9 3.246      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 11.7 MB/s  0:00:00
+#9 3.261 Collecting pycparser==3.12 (from -r requirements.txt (line 115))
+#9 3.273   Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#9 3.349 Collecting pydantic==2.14.4 (from -r requirements.txt (line 119))
+#9 3.357   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 3.783 Collecting pydantic-core==2.50.5 (from -r requirements.txt (line 123))
+#9 3.791   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#9 3.973      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 12.0 MB/s  0:00:00
+#9 3.989 Collecting pyjwt==2.15.1 (from -r requirements.txt (line 144))
+#9 3.997   Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#9 4.012 Collecting python-multipart==0.0.34 (from -r requirements.txt (line 148))
+#9 4.019   Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#9 4.206 Collecting sqlalchemy==2.1.9 (from -r requirements.txt (line 152))
+#9 4.214   Downloading sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.6 MB)
+#9 4.613      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 11.6 MB/s  0:00:00
+#9 4.640 Collecting starlette==1.10.0 (from -r requirements.txt (line 166))
+#9 4.649   Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 4.670 Collecting typing-extensions==4.16.0 (from -r requirements.txt (line 170))
+#9 4.678   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 4.689 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 181))
+#9 4.698   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 4.716 Collecting uvicorn==0.55.0 (from -r requirements.txt (line 191))
+#9 4.723   Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#9 4.764 Installing collected packages: typing-extensions, python-multipart, pyjwt, pycparser, psycopg-binary, psycopg, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pydantic-core, opentelemetry-api, cffi, anyio, starlette, pydantic, cryptography, fastapi
+#9 6.020 
+#9 6.021 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 cffi-2.1.1 click-8.5.1 cryptography-50.0.2 fastapi-0.165.0 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.2 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyjwt-2.15.1 python-multipart-0.0.34 sqlalchemy-2.1.9 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#9 6.021 
+#9 6.021 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#9 6.021 [notice] To update, run: /opt/venv/bin/python -m pip install --upgrade pip
+#9 DONE 6.2s
+
+#10 [stage-2 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [stage-2 3/6] RUN useradd --uid 10001 --create-home app && mkdir -p /data/manuscripts && chown -R app:app /data
+#11 CACHED
+
+#12 [stage-2 4/6] COPY --from=builder /opt/venv /opt/venv
+#12 DONE 0.2s
+
+#13 [stage-2 5/6] RUN /opt/venv/bin/python -m pip uninstall -y setuptools wheel pip && /usr/local/bin/python -m pip uninstall -y setuptools wheel pip
+#13 0.378 WARNING: Skipping setuptools as it is not installed.
+#13 0.379 WARNING: Skipping wheel as it is not installed.
+#13 0.381 Found existing installation: pip 26.2.2
+#13 0.393 Uninstalling pip-26.2.2:
+#13 0.488   Successfully uninstalled pip-26.2.2
+#13 1.031 WARNING: Skipping setuptools as it is not installed.
+#13 1.032 WARNING: Skipping wheel as it is not installed.
+#13 1.033 Found existing installation: pip 26.2.2
+#13 1.047 Uninstalling pip-26.2.2:
+#13 1.126   Successfully uninstalled pip-26.2.2
+#13 1.130 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 DONE 1.2s
+
+#14 [stage-2 6/6] COPY app ./app
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.4s done
+#15 exporting manifest sha256:cdb2776d1b337d5d07953e650723cc832014dea48c7d806cf8dbb7440ee4be04 done
+#15 exporting config sha256:c88a4dcc42661369c0c2c1f0fd5c1647a494778a031d3939935960371860bbd3 done
+#15 exporting attestation manifest sha256:88df420173410621bde908cb307b499e0a12b94576ffb4f594964b2a9731312f done
+#15 exporting manifest list sha256:1996c53fa0c6dc788869b1a9cbc52867aa95302afc2c73d211ca41de52fe6c05 done
+#15 naming to docker.io/library/cs763-artifact-indexer:pa3 done
+#15 unpacking to docker.io/library/cs763-artifact-indexer:pa3
+#15 unpacking to docker.io/library/cs763-artifact-indexer:pa3 0.4s done
+#15 DONE 1.8s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image cs763-artifact-indexer:pa3 Built 
+ Container cs763-pa3-db-1 Running 
+ Container cs763-pa3-api-1 Recreate 
+ Container cs763-pa3-api-1 Recreated 
+ Container cs763-pa3-db-1 Waiting 
+ Container cs763-pa3-db-1 Healthy 
+ Container cs763-pa3-api-1 Starting 
+ Container cs763-pa3-api-1 Started 
+ Container cs763-pa3-db-1 Waiting 
+ Container cs763-pa3-api-1 Waiting 
+ Container cs763-pa3-db-1 Healthy 
+ Container cs763-pa3-api-1 Healthy 

@@ -1,0 +1,86 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-11-28 20:26:45.003 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+db-1  | 2026-11-28 20:26:45.003 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-11-28 20:26:45.003 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-11-28 20:26:45.004 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-11-28 20:26:45.007 UTC [32] LOG:  database system was shut down at 2026-11-28 20:26:44 UTC
+db-1  | 2026-11-28 20:26:45.010 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-11-28 20:31:45.118 UTC [30] LOG:  checkpoint starting: time
+db-1  | 2026-11-28 20:31:49.252 UTC [30] LOG:  checkpoint complete: wrote 40 buffers (0.2%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.124 s, sync=0.007 s, total=4.134 s; sync files=39, longest=0.003 s, average=0.001 s; distance=35 kB, estimate=35 kB; lsn=0/1CE3848, redo lsn=0/1CE37F0
+api-1  | warn: Microsoft.EntityFrameworkCore.Model.Validation[10622]
+api-1  |       Entity 'Ticket' has a global query filter defined and is the required end of a relationship with the entity 'Allocation'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+api-1  | Cannot load library libgssapi_krb5.so.2 
+api-1  | Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+api-1  | warn: Microsoft.AspNetCore.DataProtection.Repositories.EphemeralXmlRepository[50]
+api-1  |       Using an in-memory repository. Keys will not be persisted to storage.
+api-1  | warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[59]
+api-1  |       Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+api-1  | warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+api-1  |       No XML encryptor configured. Key {9b65ee10-2c66-4096-a74b-b2dcf1b48788} may be persisted to storage in unencrypted form.
+api-1  | info: Microsoft.Hosting.Lifetime[14]
+api-1  |       Now listening on: http://[::]:8080
+api-1  | info: Microsoft.Hosting.Lifetime[0]
+api-1  |       Application started. Press Ctrl+C to shut down.
+api-1  | info: Microsoft.Hosting.Lifetime[0]
+api-1  |       Hosting environment: Production
+api-1  | info: Microsoft.Hosting.Lifetime[0]
+api-1  |       Content root path: /app
+api-1  | info: ResourceHub.Api.Contracts.AssetRequest[0]
+api-1  |       Asset cbf6beb1-ba86-43b2-91a7-93d0f7aed1f1 (Physical) created by 40000000-0000-4000-8000-000000000006
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 5695b41c-bd63-48d1-9fbe-31299850e610 submitted by 40000000-0000-4000-8000-000000000001 with 1 item(s)
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Pending ticket 5695b41c-bd63-48d1-9fbe-31299850e610 deleted by 40000000-0000-4000-8000-000000000001
+api-1  | info: ResourceHub.Api.Contracts.AssetRequest[0]
+api-1  |       Asset d79f8eb9-5d63-4664-9772-8f88a579e8be (License) created by 40000000-0000-4000-8000-000000000006
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 661c041c-4cc6-4735-acdc-b9c88f5340c5 submitted by 40000000-0000-4000-8000-000000000001 with 1 item(s)
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 661c041c-4cc6-4735-acdc-b9c88f5340c5 moved from Pending to Approved by 40000000-0000-4000-8000-000000000005
+api-1  | info: ResourceHub.Api.Services.AllocationService[0]
+api-1  |       Ticket 661c041c-4cc6-4735-acdc-b9c88f5340c5 allocated by 40000000-0000-4000-8000-000000000006: 1 asset(s), 0 device(s), 1 key(s), 0 credits
+api-1  | info: ResourceHub.Api.Contracts.AssetRequest[0]
+api-1  |       Asset 3292991f-0bae-4e59-b931-70ad99354c34 (Physical) created by 40000000-0000-4000-8000-000000000006
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 04c8adb2-b636-4086-9ef7-ab6f4edb9cf9 submitted by 40000000-0000-4000-8000-000000000001 with 1 item(s)
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 04c8adb2-b636-4086-9ef7-ab6f4edb9cf9 moved from Pending to Approved by 40000000-0000-4000-8000-000000000005
+api-1  | info: ResourceHub.Api.Services.AllocationService[0]
+api-1  |       Ticket 04c8adb2-b636-4086-9ef7-ab6f4edb9cf9 allocated by 40000000-0000-4000-8000-000000000006: 1 asset(s), 1 device(s), 0 key(s), 0 credits
+api-1  | warn: Microsoft.EntityFrameworkCore.Query[10103]
+api-1  |       The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+api-1  | info: ResourceHub.Api.Contracts.ReturnRequest[0]
+api-1  |       Device return for asset 3292991f-0bae-4e59-b931-70ad99354c34 by 40000000-0000-4000-8000-000000000006 (overdue: False)
+api-1  | info: ResourceHub.Api.Contracts.AssetRequest[0]
+api-1  |       Asset 8eb09416-3b9c-409f-b9d6-2c906d866329 (Voucher) created by 40000000-0000-4000-8000-000000000006
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 0902523f-3154-478b-8fd0-158cda0c72c4 submitted by 40000000-0000-4000-8000-000000000001 with 1 item(s)
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 0902523f-3154-478b-8fd0-158cda0c72c4 moved from Pending to Approved by 40000000-0000-4000-8000-000000000005
+api-1  | info: ResourceHub.Api.Services.AllocationService[0]
+api-1  |       Ticket 0902523f-3154-478b-8fd0-158cda0c72c4 allocated by 40000000-0000-4000-8000-000000000006: 1 asset(s), 0 device(s), 0 key(s), 25.00 credits
+api-1  | info: ResourceHub.Api.Contracts.TicketRequest[0]
+api-1  |       Ticket 0902523f-3154-478b-8fd0-158cda0c72c4 moved from Allocated to Closed by 40000000-0000-4000-8000-000000000006
+api-1  | fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]
+api-1  |       An unhandled exception has occurred while executing the request.
+api-1  |       System.Security.Cryptography.AuthenticationTagMismatchException: The computed authentication tag did not match the input authentication tag.
+api-1  |          at System.Security.Cryptography.AesGcm.DecryptCore(ReadOnlySpan`1 nonce, ReadOnlySpan`1 ciphertext, ReadOnlySpan`1 tag, Span`1 plaintext, ReadOnlySpan`1 associatedData)
+api-1  |          at ResourceHub.Api.Security.FieldVault.Open(String value, Guid id, Guid assetId) in /src/ResourceHub.Api/Security/FieldVault.cs:line 34
+api-1  |          at ResourceHub.Api.Domain.LicenseKey.get_Key() in /src/ResourceHub.Api/Domain/Entities.cs:line 127
+api-1  |          at ResourceHub.Api.Endpoints.AllocationEndpoints.<>c.<ListActiveAsync>b__1_17(LicenseKey k) in /src/ResourceHub.Api/Endpoints/AllocationEndpoints.cs:line 79
+api-1  |          at System.Linq.Enumerable.ListSelectIterator`2.ToArray()
+api-1  |          at System.Linq.Enumerable.OrderedIterator`1.ToList()
+api-1  |          at ResourceHub.Api.Endpoints.AllocationEndpoints.<>c__DisplayClass1_0.<ListActiveAsync>b__0(Allocation a) in /src/ResourceHub.Api/Endpoints/AllocationEndpoints.cs:line 76
+api-1  |          at System.Linq.Enumerable.ListSelectIterator`2.Fill(ReadOnlySpan`1 source, Span`1 destination, Func`2 func)
+api-1  |          at System.Linq.Enumerable.ListSelectIterator`2.ToList()
+api-1  |          at ResourceHub.Api.Endpoints.AllocationEndpoints.ListActiveAsync(HttpContext http, HubDbContext db, TimeProvider clock, CancellationToken ct, Nullable`1 courseId, Nullable`1 researchLabId) in /src/ResourceHub.Api/Endpoints/AllocationEndpoints.cs:line 76
+api-1  |          at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)
+api-1  |          at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+api-1  |          at Program.<>c.<<<Main>$>b__0_4>d.MoveNext() in /src/ResourceHub.Api/Program.cs:line 56
+api-1  |       --- End of stack trace from previous location ---
+api-1  |          at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+api-1  |          at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+api-1  |          at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+api-1  |          at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)

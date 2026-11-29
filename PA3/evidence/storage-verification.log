@@ -1,0 +1,15 @@
+{
+  "peer_soft_delete_retains_events": {
+    "deleted": true,
+    "event_count": 2
+  },
+  "peer_license_encrypted_at_rest": true,
+  "peer_ciphertext_tamper_rejected": true,
+  "peer_app_role_non_superuser": true,
+  "own_storage": {
+    "encrypted_metadata": true,
+    "encrypted_file": true,
+    "db_user": "indexer"
+  },
+  "own_ciphertext_tamper_rejected": true
+}
