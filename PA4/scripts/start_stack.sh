@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: run this script once and confirm the printed target commits.
 set -euo pipefail
 cd "$(dirname "$0")/.."

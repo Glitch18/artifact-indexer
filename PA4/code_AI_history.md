@@ -2,7 +2,7 @@
 
 > **AI Usage Log (first page)**
 >
-> - **Conceptual AI contribution (draft stage):** 95% AI / 5% human. The human supplied the PA4 assignment, the grading feedback, and the four scope decisions in the clarification message. The agent designed the runtime, wrote every PA4 script, executed the tests, and drafted this log.
+> - **Conceptual AI contribution:** 90% AI / 10% human. The human supplied the PA4 assignment, the grading feedback, and the four scope decisions in the clarification message, then replayed the token matrix and the anonymous-create case. The agent designed the runtime, wrote every PA4 script, executed the tests, and drafted this log.
 > - **Tool / model:** OpenCode `build` agent, model `opencode/deepseek-v4.1-flash-free` (variant `high`).
 > - **Session ID:** `ses_db52e58fdffeZVxN3lMU94pWOJ`.
 > - **Native export:** [`PA4/.ai_logs/native-session.json`](.ai_logs/native-session.json) — produced with `opencode session export`, unedited except for the redaction pass described below.

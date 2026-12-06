@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: confirm the commit, image IDs and report hashes.
 """Write provenance metadata for the DAST reports."""
 from __future__ import annotations

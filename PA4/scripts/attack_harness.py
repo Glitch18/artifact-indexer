@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: run the matrix and inspect PA4/evidence/token-matrix.json.
 """PA4 token attack matrix.
 

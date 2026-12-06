@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: compare the generated paths with PA3/app/main.py routes.
 """Export the secure PA3 app's OpenAPI document for ZAP API scanning.
 

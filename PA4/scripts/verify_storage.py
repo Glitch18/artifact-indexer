@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: inspect PA4/evidence/storage-verification.json and the
 # corresponding SQLite/PostgreSQL rows. This checks selected fields, not all data.
 """Compare plaintext storage in the naive target with ciphertext in the secure target."""

@@ -2,7 +2,7 @@
 
 > **AI Usage Log (first page)**
 >
-> - **AI contribution:** the evidence files in this directory are produced by agent-written harnesses; the values are live responses from the containers, not hand-written numbers.
+> - **AI contribution:** 90% AI / 10% human. The evidence files are produced by agent-written harnesses and the values are live responses from the containers, not hand-written numbers. The student independently replayed the token matrix and the anonymous-create case.
 > - **Model / session:** OpenCode `build`, `opencode/deepseek-v4.1-flash-free`, session `ses_db52e58fdffeZVxN3lMU94pWOJ`.
 > - **Native export:** [`../.ai_logs/native-session.json`](../.ai_logs/native-session.json).
 

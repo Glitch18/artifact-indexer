@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: run the scans and inspect the raw ZAP reports.
 """Run OWASP ZAP baseline and API active scans against both PA4 targets."""
 from __future__ import annotations

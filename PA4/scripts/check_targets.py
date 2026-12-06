@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: inspect the JSON output and confirm the target commits.
 """Assert that the PA4 build contexts are the exact final PA2/PA3 release trees."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: inspect the diff of generated reports before committing.
 """Redact local bearer tokens and JWT-shaped strings from committed evidence."""
 from __future__ import annotations

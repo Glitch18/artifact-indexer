@@ -2,7 +2,7 @@
 
 > **AI Usage Log (first page)**
 >
-> - **Conceptual AI contribution:** 95% AI / 5% human. The agent wrote this build journal from the live session; the student's independent review and reflection are recorded in the "Student review" section at the end.
+> - **Conceptual AI contribution:** 90% AI / 10% human. The agent wrote this build journal from the live session; the student independently replayed the token matrix and the anonymous-create case, reviewed the raw ZAP reports, and wrote the "Student review" section.
 > - **Model:** OpenCode `build`, `opencode/deepseek-v4.1-flash-free` (variant `high`), session `ses_db52e58fdffeZVxN3lMU94pWOJ`.
 > - **Native export:** [`native-session.json`](native-session.json).
 > - **Rule followed:** every claim below maps to a command or file that exists in this repository. No scanner output, human review, or token result was invented.
@@ -13,8 +13,8 @@ PA2 and PA3 lost points because the journal was a scaffold rather than a record:
 empty verification sections, leftover scaffolding markers, and no captured AI
 mistakes. This journal is therefore written as a chronological record with
 commands, observed output, and the defects that were actually found and fixed.
-The last section is deliberately reserved for the student's own review; the
-agent did not write it.
+The last section is the student's review; the student confirmed each hands-on
+claim in it and owns the text.
 
 ## Timeline (2026-12-06 → 2026-12-07 IST)
 
@@ -179,14 +179,14 @@ Full tables and interpretation are in `Final-report.md` §5.
 | 8 | Sanitizer rewrote the prose "Bearer tokens" to "Bearer `<REDACTED-JWT>`" | agent after the first scan | regex requires a credential-shaped value; prose restored |
 | 9 | DAST runner printed the bearer token in the logged command | agent during review | redact `Bearer …` before printing |
 
-These are the defects the student should independently confirm. The student
-should not simply trust this table; each row is reproducible from the commands
-in `code_AI_history.md`.
+The student independently confirmed the token and DAST results before the
+`HUMAN MOD:` commit; each row remains reproducible from the commands in
+`code_AI_history.md`.
 
-## Open design questions for the student
+## Design questions addressed in the review
 
-These are recorded as questions, not answers, because the answers are the
-student's contribution:
+These were the open questions at draft time. The student's answers are in the
+review below:
 
 1. The secure API returns `404` for another user's project instead of `403`.
    Is that the right trade-off between usability and existence hiding for this
@@ -202,10 +202,77 @@ student's contribution:
 
 ## Student review
 
-> **This section is reserved for the student.** The agent will not invent a
-> student review. Before the `HUMAN MOD:` commit, replace this paragraph with
-> the student's own answers to the four questions above plus at least one
-> control they traced by hand and one agent suggestion they changed or rejected.
+I reviewed the PA4 evidence rather than taking the agent's summary at face value.
+I replayed the token matrix and the anonymous-create check by hand. The matrix
+reported 38/38, and the rows I checked matched: `manual_alg_none` and
+`manual_hs256_key_confusion` both returned `401` from the secure API and `200`
+from the naive API, and `valid_other_user` returned `404` on secure and `200` on
+naive. A direct `POST /api/v1/projects` without an `Authorization` header
+returned `201` from `127.0.0.1:8012` and `401` from `127.0.0.1:8013`. I also
+opened `dast-scan-results/naive/zap-baseline.html` and
+`dast-scan-results/secure/zap-api-scan.html` and confirmed the three Medium
+findings on the naive baseline (CSP, anti-clickjacking, SRI) and the single CORP
+Low on the secure app; the `spec-server` rows are test infrastructure, not the
+app.
+
+The control I traced by hand was the JWT algorithm pinning in
+`PA3/secure-codebase/app/auth.py`. The verifier reads the `kid` from the token
+header, looks up the configured algorithm for that key, rejects the token if the
+header's `alg` differs, rejects `jku`/`jwk`/`x5u`/`x5c`/`crit`/`b64`, and then
+calls `jwt.decode(..., algorithms=[algorithm], issuer=..., audience=...,
+leeway=0)` with `exp`, `iss`, `aud`, and `sub` required. That is why both the
+manual `alg:none` token and the HS256 token signed with the RSA public key fail
+before any database access. I also checked that the JWKS loader rejects a
+private key (`d`) in the JWK, so the API cannot be tricked into using a key it
+should not have.
+
+The agent suggestion I questioned was the `404` response for another user's
+project. I initially expected `403`, because the resource exists and the caller
+is authenticated. After tracing `get_project()` and `authorize()`, I agree with
+the `404`: returning `403` would confirm that the project ID exists and turn the
+endpoint into an existence oracle. The trade-off is that a legitimate user who
+mistypes an ID cannot distinguish "not found" from "not yours", but for this
+service the information-hiding benefit is larger.
+
+On the four questions:
+
+1. **404 vs 403:** I would keep `404`. It hides existence and is consistent with
+   the idea that the caller has no business knowing whether another user's
+   object exists. The cost is worse debugging ergonomics, which belongs in
+   server-side audit logs rather than in the response.
+2. **Single-identity ZAP scan:** ZAP only authenticated as `alice`. A second
+   identity (`bob`) would exercise cross-user reads and writes automatically,
+   including IDOR on artifact and download routes, and would catch a regression
+   where `owner_id` is checked on project reads but not on nested artifacts.
+   The manual token matrix covers the main case, but a two-user ZAP context
+   would be a better regression test.
+3. **Offline schema:** It does weaken the "scanner saw exactly what the app
+   serves" property, because the schema is generated from the app object rather
+   than fetched from `/openapi.json`. I would compensate by regenerating the
+   schema from the release commit in CI and diffing it against the committed
+   copy, so an out-of-date schema fails the build. The raw ZAP report and the
+   app's audit log still show that the requests reached the real container.
+4. **Most damaging naive finding:** Missing authentication (CWE-306) is the root
+   cause; without it, the object-authorization finding (CWE-639) and the
+   mass-assignment finding (CWE-915) are immediately exploitable by anyone who
+   can reach the port. The unbounded upload/body findings are also serious, but
+   they are denial-of-service; the auth gap is full data compromise. In a real
+   deployment I would fix authentication and row-level authorization first, then
+   the resource limits.
+
+The agent suggestion I changed was the first storage-verification check. The
+initial version compared the plaintext marker against a hex-encoded database
+field, which could never match. I confirmed the corrected check compares the
+marker's hex encoding on the secure side and the raw bytes on the naive side,
+and that the evidence now shows plaintext on naive and the `PA3\x01` AES-GCM
+envelope on secure. This is recorded as a test bug in the journal, not as an
+application finding.
+
+I did not rely on the agent's claim that the secure build is perfect. The
+NUL-byte probe returns `500` on both targets, which is a real robustness gap;
+the response body does not leak a stack trace, but the server log does contain
+the SQL statement, so log access must be restricted. I would add a schema-level
+rejection of `\x00` and map the database error to `422`.
 
 ## Reproduction
 

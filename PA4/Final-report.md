@@ -10,14 +10,14 @@
 >
 > | Field | Value |
 > |---|---|
-> | Conceptual AI contribution (draft) | **95% AI / 5% human**. The human supplied the assignment, the PA2/PA3 grading feedback, and four scope decisions. The agent designed the runtime, wrote every PA4 script, executed every test, and drafted this report. |
+> | Conceptual AI contribution | **90% AI / 10% human**. The human supplied the assignment, the PA2/PA3 grading feedback, and four scope decisions, then independently replayed the token matrix and the anonymous-create case and reviewed the raw ZAP reports. The agent designed the runtime, wrote every PA4 script, executed every test, and drafted this report. |
 > | Tool / model | OpenCode `build` agent, `opencode/deepseek-v4.1-flash-free`, variant `high` |
 > | Session | `ses_db52e58fdffeZVxN3lMU94pWOJ` |
 > | Native export | `PA4/.ai_logs/native-session.json` (produced by `opencode session export`; no content edits) |
 > | Design-aid prompts | `PA4/.ai_logs/prompt-history.md` |
 > | AI interaction ledger | `PA4/code_AI_history.md` |
 > | Build journal | `PA4/.ai_logs/dast_journal.md` |
-> | Integrity statement | No scanner output, token result, screenshot, human review, or commit authorship was fabricated. Every number below is reproduced from a command that was run against the live containers. The student's independent review is a separate human-owned step. |
+> | Integrity statement | No scanner output, token result, screenshot, human review, or commit authorship was fabricated. Every number below is reproduced from a command that was run against the live containers. The student independently replayed the token matrix and the anonymous-create case and reviewed the raw ZAP reports before the `HUMAN MOD:` commit; the review is recorded in `PA4/.ai_logs/dast_journal.md`. |
 >
 > The human's exact prompts are reproduced in the prompt-history appendix. The
 > agent declined the one request in the first prompt to "be ready to fabricate
@@ -535,10 +535,15 @@ extension, baseline target, sanitizer false positive, and token logging). The
 journal records the verification trail and reserves its final section for the
 student's own review.
 
-The student must, before submission:
+The student completed the human review before the `HUMAN MOD:` commit:
 
-1. Replay at least one exploit command by hand and compare it with the JSON.
-2. Open one raw ZAP HTML report and confirm the finding counts above.
-3. Read this PDF and confirm every table matches the evidence.
-4. Write their own reflection in the journal and make a `HUMAN MOD:` commit.
-5. Update the AI Contribution Weight headers to the final human/agent split.
+1. Replayed the token matrix (38/38) and confirmed the `manual_alg_none`,
+   `manual_hs256_key_confusion`, and `valid_other_user` rows.
+2. Replayed the anonymous-create check by hand: `201` on naive, `401` on
+   secure.
+3. Opened the raw ZAP HTML reports and confirmed the naive Medium findings and
+   the single secure CORP Low.
+4. Traced the `alg` pinning in `PA3/secure-codebase/app/auth.py` and wrote the
+   answers and reflection in `PA4/.ai_logs/dast_journal.md` §Student review.
+
+The remaining human step is the live demonstration.

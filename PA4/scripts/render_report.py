@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: read the rendered PDF and confirm the AI Usage Log is page 1.
 """Render Final-report.md to styled HTML for Chrome's PDF printer."""
 from __future__ import annotations

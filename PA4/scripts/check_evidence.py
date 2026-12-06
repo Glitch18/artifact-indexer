@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: run before tagging; resolve every reported issue.
 """Pre-release gate for PA4 required files, placeholders and accidental secrets."""
 from __future__ import annotations

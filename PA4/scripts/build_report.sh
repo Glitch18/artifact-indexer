@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: open the PDF and confirm page 1 and the evidence tables.
 set -euo pipefail
 cd "$(dirname "$0")/.."

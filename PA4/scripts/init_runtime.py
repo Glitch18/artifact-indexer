@@ -1,4 +1,4 @@
-# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
 # Human verification: run this script, then confirm the generated files are ignored
 # and that no secret is printed. See PA4/.ai_logs/dast_journal.md.
 """Create ignored PA4 local fixture credentials and application key material.

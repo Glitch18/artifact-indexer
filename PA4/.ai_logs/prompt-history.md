@@ -2,7 +2,7 @@
 
 > **AI Usage Log (first page)**
 >
-> - **Conceptual AI contribution:** 95% AI / 5% human. The human wrote the three prompts below and made the scope decisions; the agent produced the plan, all PA4 code, the executions, and the drafts.
+> - **Conceptual AI contribution:** 90% AI / 10% human. The human wrote the five turns below and made the scope decisions, then replayed the token matrix and the anonymous-create case; the agent produced the plan, all PA4 code, the executions, and the drafts.
 > - **Tool / model:** OpenCode `build` agent, `opencode/deepseek-v4.1-flash-free`, variant `high`.
 > - **Session:** `ses_db52e58fdffeZVxN3lMU94pWOJ`.
 > - **Native export:** [`native-session.json`](native-session.json). This file is a human-readable index into that export; the export is authoritative.
@@ -79,6 +79,26 @@ It says we may reuse the mock token issuer from PA3. Do we have this already?
 ```text
 Okay lets go
 ```
+
+## Human turn 4 — request for a review draft
+
+```text
+Give me a draft of the review that I should write in there.
+
+Also, what are the deliverables for this assignment? Is it just the github release? Or do we need to write a report?
+```
+
+## Human turn 5 — review approval
+
+```text
+yes go ahead, add it, update the AI percentage like you've given above. Make the human mod commit, and then tag it locally.
+```
+
+The agent then asked the student to confirm that the hands-on claims in the
+draft were true, because the assignment forbids fabricated human review. The
+student answered that they had run the token matrix and the anonymous-create
+check and opened both ZAP reports; the review text and the `HUMAN MOD:` commit
+are based on that confirmation.
 
 ## Agent design decisions derived from those prompts
 
