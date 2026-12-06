@@ -1,0 +1,79 @@
+{
+  "generated_utc": "2026-12-06T19:59:03.674876+00:00",
+  "git_head": "fc4bfa0eb31f0cba561d34ce3053f8b95e0ece9f",
+  "git_branch": "pa4",
+  "targets": {
+    "naive": "assignment-2-v1.0.0 / PA2/functional-codebase",
+    "secure": "assignment-3-v1.0.0 / PA3/secure-codebase"
+  },
+  "zap_image": "zaproxy/zap-stable:latest",
+  "zap_image_id": "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "docker_version": "29.8.2",
+  "reports": [
+    {
+      "path": "dast-scan-results/naive/zap-api-scan.html",
+      "bytes": 354348,
+      "sha256": "aab5fde6d90f93b46782f6f3e4e33f4d6af6f74fba0c7a31c9f31853d78ff9ff"
+    },
+    {
+      "path": "dast-scan-results/naive/zap-api-scan.json",
+      "bytes": 131200,
+      "sha256": "d004434fce7c84e064ec3f47dc6e2e4b096638b5108b116d9b4562f2b41dd116"
+    },
+    {
+      "path": "dast-scan-results/naive/zap-api-scan.md",
+      "bytes": 102714,
+      "sha256": "8a4ddfcb973788a5d436f85249c8f7a861162788144929f2b124e50fe6fc005c"
+    },
+    {
+      "path": "dast-scan-results/naive/zap-baseline.html",
+      "bytes": 60118,
+      "sha256": "82569ba375373620110674522f214c54f54b194a61a6c8c03314cc366ec9b16d"
+    },
+    {
+      "path": "dast-scan-results/naive/zap-baseline.json",
+      "bytes": 21416,
+      "sha256": "0b12d8d9dd97836907afbdea646d686edb4e8fbcb49850186417eb891610bb83"
+    },
+    {
+      "path": "dast-scan-results/naive/zap-baseline.md",
+      "bytes": 18728,
+      "sha256": "8c44ea262be21376a41d9f8d1a2f60b9aa9c50ccea665854233399a4ce30507a"
+    },
+    {
+      "path": "dast-scan-results/secure/zap-api-scan.html",
+      "bytes": 218298,
+      "sha256": "2bb8bfea4069fe4a2a3da10f64aee5610548eeca58cdc805c6b399bed6b7d644"
+    },
+    {
+      "path": "dast-scan-results/secure/zap-api-scan.json",
+      "bytes": 81500,
+      "sha256": "db6ce8d6c426d13025d471f09e49e9048130ad60ecaeb85fc1d3405187ae0699"
+    },
+    {
+      "path": "dast-scan-results/secure/zap-api-scan.md",
+      "bytes": 60321,
+      "sha256": "9c62596c4918dafd1a3e6894843b6be26ea71fa64f3a9d46414d39817e4678c8"
+    },
+    {
+      "path": "dast-scan-results/secure/zap-baseline.html",
+      "bytes": 30258,
+      "sha256": "7e066dc3533c6e7cd87f87c0ee3032b8ab24b7dbc45feab34d4d2cd9aedf4567"
+    },
+    {
+      "path": "dast-scan-results/secure/zap-baseline.json",
+      "bytes": 6387,
+      "sha256": "97edd631e04e861e303c96c4a8fd75d3637b85e71f8f1413e4155ca136894d20"
+    },
+    {
+      "path": "dast-scan-results/secure/zap-baseline.md",
+      "bytes": 5358,
+      "sha256": "439e3f3a860e34079b277c4fa6fee5955463da19c5cce45988487d536fea5697"
+    },
+    {
+      "path": "dast-scan-results/zap.yaml",
+      "bytes": 1099,
+      "sha256": "8100de1cf76fc8051afc2ff0427048a76b8dbd010cb566ab9507fb352852f86a"
+    }
+  ]
+}

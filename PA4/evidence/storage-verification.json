@@ -1,0 +1,24 @@
+{
+  "naive": {
+    "project_id": "bc45689a-6a97-4596-9938-bd13587d7914",
+    "artifact_id": "bac06041-c3ec-453f-8133-29b53ed0bd64",
+    "upload_status": 200,
+    "db_metadata_contains_marker": true,
+    "db_metadata_sample": "{\"title\": \"PA4-PLAINTEXT-MARKER-7f3c\"}",
+    "file_read": "b'PA4-PLAINTEXT-MARKER-7f3c'",
+    "file_contains_marker": true
+  },
+  "secure": {
+    "project_id": "6f2be717-041f-4474-b032-b5a1df8d8f66",
+    "artifact_id": "9d296053-6f26-4d8b-9ac1-7014703f0a84",
+    "upload_status": 200,
+    "db_ciphertext_hex_prefix": "50413301d4918f4af239d76c1696408a233f5b2dcb43a5caeb45d2c1b1c1c115",
+    "db_metadata_contains_marker": false,
+    "db_metadata_contains_marker_hex": false,
+    "db_envelope_prefix": "50413301",
+    "blob_id": "69fe8f3d-ce6c-4d7b-a4b2-8bd4c26676a8",
+    "file_read_hex": "50413301e66d89825d59465a61ec081e474e636bc95565f006145f7d9dc2c709dbbdfffd74403ef33a9c5d47bc273665a099086101ce163720",
+    "file_contains_marker": false
+  },
+  "pass": true
+}

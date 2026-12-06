@@ -1,0 +1,500 @@
+{
+  "issuer": "http://127.0.0.1:9000",
+  "secure_target": "http://127.0.0.1:8013",
+  "naive_target": "http://127.0.0.1:8012",
+  "issuer_kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg",
+  "cases": [
+    {
+      "case": "valid",
+      "target": "secure",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"dab9ed43-f2cc-4556-9350-1fb99402105f\",\"owner_id\":\"alice\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.189338+00:00\",\"updated_at\":\"2026-12-06T19:",
+      "issuer_expect": "accept",
+      "why": "Correctly signed RS256 token for alice",
+      "token_sha256_24": "21e2188ac63a8bbaca6d43dc",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "valid",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "valid_other_user",
+      "target": "secure",
+      "expected_status": 404,
+      "actual_status": 404,
+      "pass": true,
+      "body": "{\"detail\":\"Project not found\"}",
+      "issuer_expect": "accept",
+      "why": "Valid token for bob. Use it to test row-level authorization: bob must not read or change alice's records (expect 403 or 404).",
+      "token_sha256_24": "0f167936823f12dae035e930",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "valid_other_user",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "expired",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "exp is one hour in the past",
+      "token_sha256_24": "6aa63fac318a4f09a8200f4f",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "expired",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "not_yet_valid",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "nbf is one hour in the future",
+      "token_sha256_24": "d515809d70ea5e7ee6106a41",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "not_yet_valid",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "missing_exp",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "No exp claim; tokens without an expiry must be rejected",
+      "token_sha256_24": "0b51c956ee7b84d06a70b5f0",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "missing_exp",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "wrong_issuer",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "iss does not match the expected issuer",
+      "token_sha256_24": "65917e28a923d0f6c0e53ed8",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "wrong_issuer",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "wrong_audience",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "aud does not match the expected audience",
+      "token_sha256_24": "4b416360a1b4da13fbccafba",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "wrong_audience",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "valid_aud_array",
+      "target": "secure",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"dab9ed43-f2cc-4556-9350-1fb99402105f\",\"owner_id\":\"alice\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.189338+00:00\",\"updated_at\":\"2026-12-06T19:",
+      "issuer_expect": "accept",
+      "why": "aud is an array that includes the expected audience (RFC 7519 allows this)",
+      "token_sha256_24": "6ec84f9a5c4156b4a781b428",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "valid_aud_array",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "expired_2min",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "exp was 2 minutes ago. Past the 60 s clock skew that Spring and many libraries allow by default.",
+      "token_sha256_24": "83d58ae61330dddc991849f6",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "expired_2min",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "alg_none",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "alg 'none' with no signature; must be blocked by the algorithm allowlist",
+      "token_sha256_24": "b7f295e691aefe9d6a71588f",
+      "header": {
+        "alg": "none",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "alg_none",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "hs256_key_confusion",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "HS256 signed with the public key as the HMAC secret (algorithm confusion attack)",
+      "token_sha256_24": "f053637bf06b5d8304b05837",
+      "header": {
+        "alg": "HS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "hs256_key_confusion",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "bad_signature",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "Signed by an attacker's key while claiming the issuer's kid",
+      "token_sha256_24": "685a85c70f5d3f6083b46563",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "bad_signature",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "tampered_payload",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "Payload edited after signing (sub and roles changed); signature no longer matches",
+      "token_sha256_24": "ca9cf724767c45e6f79c82f8",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "tampered_payload",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "unknown_kid",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "kid not present in the JWKS. Signed with the real key, so only a kid lookup catches it.",
+      "token_sha256_24": "98ead4a3ee7a2ae8b3a0e9fd",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "unknown-key-id"
+      }
+    },
+    {
+      "case": "unknown_kid",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "alg_not_allowed",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "Header says PS256, which is not on the allowlist. The signature is also wrong for PS256.",
+      "token_sha256_24": "c68cf9a72184d0d8526fc394",
+      "header": {
+        "alg": "PS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "alg_not_allowed",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "jku_injection",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "jku header points at an attacker's key set. Verifiers must use their own trusted JWKS URL only.",
+      "token_sha256_24": "ef0e022e732df9a78ad7106d",
+      "header": {
+        "alg": "RS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg",
+        "jku": "https://evil.example.com/jwks.json"
+      }
+    },
+    {
+      "case": "jku_injection",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "malformed",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "Not a valid JWT",
+      "token_sha256_24": "5f445929ea1ad24780727399",
+      "header": null
+    },
+    {
+      "case": "malformed",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "manual_alg_none",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "Manual JWS with alg none and an empty signature",
+      "token_sha256_24": "7bd3129eb910780b3ec08981",
+      "header": {
+        "alg": "none",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "manual_alg_none",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    },
+    {
+      "case": "manual_hs256_key_confusion",
+      "target": "secure",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true,
+      "body": "{\"detail\":\"Invalid or missing credentials\"}",
+      "issuer_expect": "reject",
+      "why": "Manual HMAC-SHA256 signed with the RSA public key as the secret",
+      "token_sha256_24": "11789407d7eacbc48b2c8ee1",
+      "header": {
+        "alg": "HS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "manual_hs256_key_confusion",
+      "target": "naive",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true,
+      "body": "{\"id\":\"ce585678-e092-484b-8cc0-80fd32edcaf3\",\"title\":\"PA4 token matrix fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T19:35:15.192735+00:00\",\"updated_at\":\"2026-12-06T19:35:15.192735+00:00\"",
+      "note": "naive has no verifier; any reachable caller succeeds"
+    }
+  ],
+  "manual_cases": [
+    {
+      "case": "manual_alg_none",
+      "header": {
+        "alg": "none",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    },
+    {
+      "case": "manual_hs256_key_confusion",
+      "header": {
+        "alg": "HS256",
+        "typ": "JWT",
+        "kid": "1O8elKiDFzoUWmu7Ivd47CkE6T-yk_F66rL7RsF9qsg"
+      }
+    }
+  ],
+  "passed": 38,
+  "failed": 0
+}

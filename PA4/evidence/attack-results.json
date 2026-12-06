@@ -1,0 +1,440 @@
+{
+  "issuer": "http://127.0.0.1:9000",
+  "naive_target": "http://127.0.0.1:8012",
+  "secure_target": "http://127.0.0.1:8013",
+  "results": [
+    {
+      "case": "E1 naive anonymous create",
+      "target": "naive",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true,
+      "detail": "No Authorization header sent",
+      "body": "{\"id\":\"7878b8ab-2ddc-416f-a779-069faf245ed4\",\"title\":\"PA4 exploit fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T20:00:19.120061+00:00\",\"updated_at\":\"2026-12-06T20:00:19.120061+00:00\",\"rev"
+    },
+    {
+      "case": "E1 naive anonymous read",
+      "target": "naive",
+      "method": "GET",
+      "path": "/api/v1/projects/7878b8ab-2ddc-416f-a779-069faf245ed4",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"id\":\"7878b8ab-2ddc-416f-a779-069faf245ed4\",\"title\":\"PA4 exploit fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T20:00:19.120061+00:00\",\"updated_at\":\"2026-12-06T20:00:19.120061+00:00\",\"rev"
+    },
+    {
+      "case": "E1 naive anonymous update",
+      "target": "naive",
+      "method": "PUT",
+      "path": "/api/v1/projects/7878b8ab-2ddc-416f-a779-069faf245ed4",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"id\":\"7878b8ab-2ddc-416f-a779-069faf245ed4\",\"title\":\"Changed without credentials\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T20:00:19.120061+00:00\",\"updated_at\":\"2026-12-06T20:00:19.125865+00:"
+    },
+    {
+      "case": "E1 naive anonymous delete",
+      "target": "naive",
+      "method": "DELETE",
+      "path": "/api/v1/projects/7878b8ab-2ddc-416f-a779-069faf245ed4",
+      "status": 204,
+      "expected": [
+        204
+      ],
+      "pass": true,
+      "detail": "",
+      "body": ""
+    },
+    {
+      "case": "E1 secure anonymous create",
+      "target": "secure",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": true,
+      "detail": "No Authorization header sent",
+      "body": "{\"detail\":\"Invalid or missing credentials\"}"
+    },
+    {
+      "case": "E1 secure valid create",
+      "target": "secure",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"id\":\"05721210-2ddb-40d3-8cf9-a61bf5efd92e\",\"owner_id\":\"alice\",\"title\":\"PA4 exploit fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"student\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T20:00:19.133567+00:00\",\"updated_at\":\"2026-12-06T20:00:19"
+    },
+    {
+      "case": "E1 secure cross-user read",
+      "target": "secure",
+      "method": "GET",
+      "path": "/api/v1/projects/05721210-2ddb-40d3-8cf9-a61bf5efd92e",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true,
+      "detail": "Bob token on Alice's project",
+      "body": "{\"detail\":\"Project not found\"}"
+    },
+    {
+      "case": "E1 secure cross-user update",
+      "target": "secure",
+      "method": "PUT",
+      "path": "/api/v1/projects/05721210-2ddb-40d3-8cf9-a61bf5efd92e",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"detail\":\"Project not found\"}"
+    },
+    {
+      "case": "E1 secure cross-user delete",
+      "target": "secure",
+      "method": "DELETE",
+      "path": "/api/v1/projects/05721210-2ddb-40d3-8cf9-a61bf5efd92e",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"detail\":\"Project not found\"}"
+    },
+    {
+      "case": "E2 naive oversized JSON",
+      "target": "naive",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true,
+      "detail": "5 MiB + 1 byte description",
+      "body": "{\"id\":\"ec5d45c1-8bf4-405e-8323-cd33088004b0\",\"title\":\"PA4 exploit fixture\",\"description\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "case": "E2 secure oversized JSON",
+      "target": "secure",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 413,
+      "expected": [
+        413
+      ],
+      "pass": true,
+      "detail": "5 MiB + 1 byte request body",
+      "body": "{\"detail\":\"Request body too large\"}"
+    },
+    {
+      "case": "E3 naive oversized upload",
+      "target": "naive",
+      "method": "POST",
+      "path": "/api/v1/projects/53c6d235-6dfa-429c-92df-578396a880f1/artifacts/manuscripts/30b983a5-b598-4bf5-8093-6a12c855b36c/file",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": "4 MiB + 1 byte file",
+      "body": "{\"id\":\"30b983a5-b598-4bf5-8093-6a12c855b36c\",\"project_id\":\"53c6d235-6dfa-429c-92df-578396a880f1\",\"artifact_type\":\"manuscripts\",\"metadata\":{\"title\":\"PA4 upload fixture\"},\"created_at\":\"2026-12-06T20:00:19.287152+00:00\",\"updated_at\":\"2026-12-06T20:00:19.304788+00:00\",\"file\":{\"filename\":\"oversized.bin\","
+    },
+    {
+      "case": "E3 secure oversized upload",
+      "target": "secure",
+      "method": "POST",
+      "path": "/api/v1/projects/7d1baaf1-c4b4-478b-9c3f-3c826528d0b3/artifacts/manuscripts/544563d9-de71-4dcb-89a3-50f26f2236df/file",
+      "status": 413,
+      "expected": [
+        413
+      ],
+      "pass": true,
+      "detail": "4 MiB + 1 byte file",
+      "body": "{\"detail\":\"Upload limit exceeded\"}"
+    },
+    {
+      "case": "E4 naive lost update",
+      "target": "naive",
+      "method": "PUT",
+      "path": "/api/v1/projects/7124a895-4567-408d-9a3b-628df7411cdd",
+      "status": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "expected": "one serialized increment per successful write",
+      "pass": true,
+      "detail": {
+        "before_revision": 1,
+        "successful_writes": 12,
+        "expected_revision": 13,
+        "actual_revision": 6,
+        "lost_updates": true
+      }
+    },
+    {
+      "case": "E4 secure missing If-Match",
+      "target": "secure",
+      "method": "PUT",
+      "path": "/api/v1/projects/42b33440-343d-40f5-b3cb-1d8d2b466970",
+      "status": 428,
+      "expected": [
+        428
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"detail\":\"If-Match revision required\"}"
+    },
+    {
+      "case": "E4 secure stale/concurrent writes",
+      "target": "secure",
+      "method": "PUT",
+      "path": "/api/v1/projects/42b33440-343d-40f5-b3cb-1d8d2b466970",
+      "status": [
+        200,
+        412,
+        412,
+        412,
+        412,
+        412,
+        412,
+        412,
+        412,
+        412,
+        412,
+        412
+      ],
+      "expected": "one 200 and the rest 409/412",
+      "pass": true,
+      "detail": {
+        "accepted": 1,
+        "conflicts": 11
+      }
+    },
+    {
+      "case": "E5 naive invalid URL metadata",
+      "target": "naive",
+      "method": "POST",
+      "path": "artifacts/repositories/",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true,
+      "detail": "file:// URL accepted as arbitrary metadata",
+      "body": "{\"id\":\"1f23e0b6-35a5-41ef-9f88-dc292e44db72\",\"project_id\":\"e25ff515-20ae-44af-9125-0877ee095200\",\"artifact_type\":\"repositories\",\"metadata\":{\"repo_url\":\"file:///etc/passwd\"},\"created_at\":\"2026-12-06T20:00:19.446695+00:00\",\"updated_at\":\"2026-12-06T20:00:19.446695+00:00\",\"file\":null}"
+    },
+    {
+      "case": "E5 secure invalid URL metadata",
+      "target": "secure",
+      "method": "POST",
+      "path": "artifacts/repositories/",
+      "status": 422,
+      "expected": [
+        422
+      ],
+      "pass": true,
+      "detail": "Strict HttpUrl rejects file://",
+      "body": "{\"detail\":\"Invalid artifact metadata\"}"
+    },
+    {
+      "case": "E6 naive arbitrary member role",
+      "target": "naive",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true,
+      "detail": "Member role 'admin' accepted",
+      "body": "{\"id\":\"29e726a9-ada0-4748-b219-d70d450bb544\",\"title\":\"PA4 exploit fixture\",\"description\":\"Fictional local project\",\"members\":[{\"id\":\"alice\",\"role\":\"admin\"}],\"units\":[{\"type\":\"course\",\"id\":\"CS763\"}],\"created_at\":\"2026-12-06T20:00:19.476049+00:00\",\"updated_at\":\"2026-12-06T20:00:19.476049+00:00\",\"revis"
+    },
+    {
+      "case": "E6 secure arbitrary member role",
+      "target": "secure",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 422,
+      "expected": [
+        422
+      ],
+      "pass": true,
+      "detail": "Member role is a closed Literal",
+      "body": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"members\",0,\"role\"],\"msg\":\"Input should be 'student' or 'faculty'\",\"input\":\"admin\",\"ctx\":{\"expected\":\"'student' or 'faculty'\"}}]}"
+    },
+    {
+      "case": "E7 naive LIKE wildcard",
+      "target": "naive",
+      "method": "GET",
+      "path": "/api/v1/projects?keyword=%25",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": {
+        "returned": 251,
+        "wildcard_broadened": true
+      },
+      "body": "[{\"id\":\"c6f50c53-1a94-437d-b1f5-e5df1f68f3b7\",\"title\":\"John Doe\",\"description\":\"Zaproxy alias impedit expedita quisquam pariatur exercitationem. Nemo rerum eveniet dolores rem quia dignissimos.\",\"members\":[{}],\"units\":[{}],\"created_at\":\"2026-12-06T19:58:05.262495+00:00\",\"updated_at\":\"2026-12-06T19:5"
+    },
+    {
+      "case": "E7 secure escaped LIKE",
+      "target": "secure",
+      "method": "GET",
+      "path": "/api/v1/projects?keyword=%25",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": {
+        "returned": 0,
+        "wildcard_broadened": false
+      },
+      "body": "[]"
+    },
+    {
+      "case": "E8 naive /docs",
+      "target": "naive",
+      "method": "GET",
+      "path": "/docs",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/"
+    },
+    {
+      "case": "E8 naive /openapi.json",
+      "target": "naive",
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"Project Artifact & Repository Indexer \u2014 PA2\",\"version\":\"0.1.0\"},\"paths\":{\"/healthz\":{\"get\":{\"summary\":\"Health\",\"operationId\":\"health_healthz_get\",\"responses\":{\"200\":{\"description\":\"Successful Response\",\"content\":{\"application/json\":{\"schema\":{}}}}}}},\"/api/v1/proj"
+    },
+    {
+      "case": "E8 secure /docs",
+      "target": "secure",
+      "method": "GET",
+      "path": "/docs",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "case": "E8 secure /openapi.json",
+      "target": "secure",
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true,
+      "detail": "",
+      "body": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "case": "E8 naive security headers",
+      "target": "naive",
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": {
+        "x-content-type-options": null,
+        "cache-control": null,
+        "content-security-policy": null
+      }
+    },
+    {
+      "case": "E8 secure security headers",
+      "target": "secure",
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": {
+        "x-content-type-options": "nosniff",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; frame-ancestors 'none'"
+      }
+    },
+    {
+      "case": "E9 naive NUL byte -> 500",
+      "target": "naive",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 500,
+      "expected": [
+        500
+      ],
+      "pass": true,
+      "detail": "psycopg DataError: PostgreSQL text fields cannot contain NUL; unhandled by the app",
+      "body": "Internal Server Error"
+    },
+    {
+      "case": "E9 secure NUL byte -> 500",
+      "target": "secure",
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "status": 500,
+      "expected": [
+        500
+      ],
+      "pass": true,
+      "detail": "same unhandled DataError; residual robustness gap, no traceback returned to the client",
+      "body": "Internal Server Error"
+    }
+  ],
+  "passed": 30,
+  "failed": 0
+}
