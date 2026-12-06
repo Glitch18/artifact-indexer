@@ -1,0 +1,7 @@
+# AI Contribution Weight: 100% AI Generated / 0% Human Refactored at creation.
+# Human verification: confirm the versions match PA3/secure-codebase/requirements-test.txt.
+# Host-side PA4 attack/evidence scripts.
+# The PA3 secure-codebase virtualenv already pins the same versions.
+httpx==0.29.0
+PyJWT==2.15.1
+cryptography==50.0.2
