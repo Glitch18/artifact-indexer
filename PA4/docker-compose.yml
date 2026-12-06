@@ -1,0 +1,179 @@
+# AI Contribution Weight: 90% AI Generated / 10% Human Reviewed.
+# Human verification trail: PA4/exploit-validation-log.md and PA4/Final-report.md.
+# Provenance: PA4/.ai_logs/prompt-history.md; native OpenCode session export.
+#
+# PA4 runtime: final PA2 release (naive) and final PA3 release (secure), each
+# isolated with its own database and volume, plus the professor's mock issuer.
+name: cs763-pa4
+
+services:
+  naive-db:
+    image: postgres:17-bookworm@sha256:839fbb5a4942a7758dd93e18b42ea5649807491a0545b5eeeb8f0b8bb11857a5
+    environment:
+      POSTGRES_DB: pa2
+      POSTGRES_USER: indexer
+      POSTGRES_PASSWORD: local-course-only
+    volumes:
+      - naive-db-data:/var/lib/postgresql/data
+    networks: [naive-backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U indexer -d pa2"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  naive-api:
+    build: ../PA2/functional-codebase
+    image: cs763-artifact-indexer:pa4-naive
+    ports: ["127.0.0.1:${PA4_NAIVE_PORT:-8012}:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://indexer:local-course-only@naive-db:5432/pa2
+      STORAGE_DIR: /data/manuscripts
+    volumes:
+      - naive-manuscripts:/data/manuscripts
+    networks: [pa4-ingress, naive-backend]
+    depends_on:
+      naive-db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  secure-db:
+    image: postgres:18-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    environment:
+      POSTGRES_DB: pa3
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    volumes:
+      - secure-db-data:/var/lib/postgresql
+      - ./.secrets/postgres-password:/run/secrets/postgres-password:ro
+      - ./.secrets/db-init.sql:/docker-entrypoint-initdb.d/10-app.sql:ro
+    networks: [secure-backend]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d pa3"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  secure-api:
+    build: ../PA3/secure-codebase
+    image: cs763-artifact-indexer:pa4-secure
+    ports: ["127.0.0.1:${PA4_SECURE_PORT:-8013}:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://indexer:${PA4_DB_PASSWORD:?Run scripts/init_runtime.py and use --env-file .secrets/runtime.env}@secure-db:5432/pa3
+      STORAGE_DIR: /data/manuscripts
+      JWT_JWKS_FILE: /run/pa4/jwks.json
+      ENCRYPTION_KEY_FILE: /run/pa4-key/encryption.key
+      JWT_ISSUER: http://localhost:9000
+      JWT_AUDIENCE: cs763-api
+    volumes:
+      - secure-manuscripts:/data/manuscripts
+      - issuer-public:/run/pa4:ro
+      - ./.secrets/encryption.key:/run/pa4-key/encryption.key:ro
+    networks: [pa4-ingress, secure-backend]
+    depends_on:
+      secure-db:
+        condition: service_healthy
+      issuer-init:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 100
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  issuer-init:
+    build: ./tools/mock-token-issuer
+    image: cs763-mock-token-issuer:pa4
+    user: root
+    environment:
+      KEYS_DIR: /app/keys
+      ALG: RS256
+    volumes:
+      - issuer-keys:/app/keys
+      - issuer-public:/public
+    command:
+      - /bin/sh
+      - -c
+      - >
+        if [ ! -f /app/keys/private.pem ]; then python mock_issuer.py keygen; fi;
+        cp /app/keys/jwks.json /public/jwks.json;
+        chown -R 10001:10001 /app/keys /public;
+        chmod 644 /public/jwks.json
+    networks: [pa4-ingress]
+
+  issuer:
+    build: ./tools/mock-token-issuer
+    image: cs763-mock-token-issuer:pa4
+    ports: ["127.0.0.1:${PA4_ISSUER_PORT:-9000}:9000"]
+    environment:
+      ISSUER: http://localhost:9000
+      AUDIENCE: cs763-api
+      ALG: RS256
+      PORT: 9000
+      HOST: 0.0.0.0
+      KEYS_DIR: /app/keys
+    volumes:
+      - issuer-keys:/app/keys
+    depends_on:
+      issuer-init:
+        condition: service_completed_successfully
+    networks: [pa4-ingress]
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          "import urllib.request; urllib.request.urlopen('http://localhost:9000/health')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  spec-server:
+    image: python:3.13-slim-bookworm
+    profiles: [scan]
+    command: ["python", "-m", "http.server", "8000", "--directory", "/spec"]
+    volumes:
+      - ./runtime:/spec:ro
+    networks: [pa4-ingress]
+
+networks:
+  pa4-ingress:
+    name: cs763-pa4-ingress
+  naive-backend:
+    name: cs763-pa4-naive-backend
+    internal: true
+  secure-backend:
+    name: cs763-pa4-secure-backend
+    internal: true
+
+volumes:
+  naive-db-data:
+  naive-manuscripts:
+  secure-db-data:
+  secure-manuscripts:
+  issuer-keys:
+  issuer-public:

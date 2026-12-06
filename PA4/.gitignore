@@ -1,0 +1,11 @@
+.secrets/
+.build/
+.venv/
+__pycache__/
+*.pyc
+*.pem
+*.key
+Final-report.html
+negative-tokens.json
+dast-scan-results/**/zap-work/
+dast-scan-results/**/*.har
